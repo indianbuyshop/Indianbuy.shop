@@ -7,10 +7,14 @@ import { createServer as createViteServer, loadEnv } from 'vite';
 import { CATEGORIES } from './data/categories';
 import { CALCULATOR_REGISTRY } from './data/calculatorRegistry';
 import { blogPosts } from './data/blogPosts';
+import { WEBSITE_FAQS } from './data/faqs';
+import { getCalculatorContent } from './data/content';
 import {
   BRAND_ALT_DOMAIN,
   BRAND_DEFAULT_DESCRIPTION,
   BRAND_DEFAULT_TITLE,
+  BRAND_DEVELOPER,
+  BRAND_EMAIL,
   BRAND_NAME,
   BRAND_OG_IMAGE_PATH,
   SITE_URL,
@@ -411,8 +415,16 @@ function buildBlogPostSsrHtml(post: (typeof blogPosts)[number]): string {
 </main>`;
 }
 
+function getSortedBlogPosts() {
+  return [...blogPosts].sort((a, b) => {
+    const da = Date.parse(a.date);
+    const db = Date.parse(b.date);
+    return (Number.isFinite(db) ? db : 0) - (Number.isFinite(da) ? da : 0);
+  });
+}
+
 function buildBlogIndexSsrHtml(): string {
-  const articlesHtml = blogPosts
+  const articlesHtml = getSortedBlogPosts()
     .map(
       (post) => `<article class="py-4 border-b border-slate-200">
       <p class="text-xs font-semibold text-violet-700">${escapeHtmlText(post.category)} · ${escapeHtmlText(post.date)}</p>
@@ -425,7 +437,7 @@ function buildBlogIndexSsrHtml(): string {
 
   return `<main class="max-w-5xl mx-auto px-4 py-8">
   <h1 class="text-3xl font-extrabold text-slate-900">${escapeHtmlText(BRAND_NAME)} Insights – Finance, AI &amp; Shopping Guides</h1>
-  <p class="mt-2 text-slate-700">Practical guides on credit cards, home loans, mutual funds, Demat accounts, tax planning, AI tools, software, and smart shopping.</p>
+  <p class="mt-2 text-slate-700">Practical 2026 and evergreen guides on credit cards, home loans, mutual funds, Demat accounts, tax planning, AI tools, software, and smart shopping.</p>
   <section class="mt-6">${articlesHtml}</section>
 </main>`;
 }
@@ -484,6 +496,7 @@ function resolveRouteSeo(
 
     if (cleanPath === '/') {
       const liveItems = lookupLiveCatalog ? lookupLiveCatalog(undefined, 20) : [];
+      const sortedPosts = getSortedBlogPosts();
       jsonLd = [
         {
           '@context': 'https://schema.org',
@@ -491,6 +504,22 @@ function resolveRouteSeo(
           name: title,
           description,
           url: `${origin}/`,
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: ['main h1', 'main p'],
+          },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: WEBSITE_FAQS.slice(0, 6).map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
+            },
+          })),
         },
         ...(liveItems.length > 0
           ? [
@@ -519,16 +548,53 @@ function resolveRouteSeo(
       <li><a href="/products?tab=deals">Live Deals &amp; Coupons</a></li>
       <li><a href="/products?tab=finance">Credit Cards, Demat &amp; Finance</a></li>
       <li><a href="/tools">${CALCULATOR_REGISTRY.length} Free Financial &amp; Shopping Calculators</a></li>
-      <li><a href="/blog">IndianBuy Insights Blog</a></li>
+      <li><a href="/tools/trending-2026">16 Trending 2026 Calculators</a></li>
+      <li><a href="/blog">IndianBuy Insights Blog (${blogPosts.length} Guides)</a></li>
     </ul>
   </section>
   ${liveItems.length > 0 ? `<section class="mt-6"><h2 class="text-xl font-bold text-slate-900">Top Live Offers</h2><ul class="mt-2 space-y-1">${liveItems.slice(0, 12).map((i) => `<li><a href="${escapeHtmlAttr(i.path)}">${escapeHtmlText(i.name)}</a></li>`).join('')}</ul></section>` : ''}
   <section class="mt-6">
-    <h2 class="text-xl font-bold text-slate-900">Latest Finance, AI &amp; Shopping Guides</h2>
-    <ul class="mt-2 space-y-1">${blogPosts.map((p) => `<li><a href="/blog/${escapeHtmlAttr(p.slug)}">${escapeHtmlText(p.title)}</a></li>`).join('')}</ul>
+    <h2 class="text-xl font-bold text-slate-900">Latest 2026 Finance, AI &amp; Shopping Guides</h2>
+    <ul class="mt-2 space-y-1">${sortedPosts.slice(0, 30).map((p) => `<li><a href="/blog/${escapeHtmlAttr(p.slug)}">${escapeHtmlText(p.title)}</a></li>`).join('')}</ul>
   </section>
 </main>`;
+    } else if (cleanPath === '/faq') {
+      jsonLd = [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: WEBSITE_FAQS.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
+            },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'FAQ', item: `${origin}/faq` },
+          ],
+        },
+      ];
+      ssrHtml = `<main class="max-w-4xl mx-auto px-4 py-8">
+  <h1 class="text-3xl font-extrabold text-slate-900">${escapeHtmlText(title)}</h1>
+  <p class="mt-2 text-slate-700">${escapeHtmlText(description)}</p>
+  <dl class="mt-6 space-y-4">
+    ${WEBSITE_FAQS.map(
+      (faq) => `<div class="border-b border-slate-200 pb-3">
+      <dt class="font-bold text-slate-900">${escapeHtmlText(faq.question)}</dt>
+      <dd class="mt-1 text-slate-700">${escapeHtmlText(faq.answer)}</dd>
+    </div>`
+    ).join('')}
+  </dl>
+</main>`;
     } else if (cleanPath === '/blog') {
+      const sortedPosts = getSortedBlogPosts();
       jsonLd = [
         {
           '@context': 'https://schema.org',
@@ -538,7 +604,7 @@ function resolveRouteSeo(
           url: `${origin}/blog`,
           inLanguage: 'en-IN',
           publisher: { '@type': 'Organization', name: BRAND_NAME, url: `${origin}/` },
-          blogPost: blogPosts.map((post) => ({
+          blogPost: sortedPosts.map((post) => ({
             '@type': 'BlogPosting',
             headline: post.title,
             description: post.excerpt,
@@ -613,6 +679,27 @@ function resolveRouteSeo(
           description,
           url: `${origin}/tools`,
         },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: title,
+          numberOfItems: CALCULATOR_REGISTRY.length,
+          itemListElement: CALCULATOR_REGISTRY.map((c, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: c.name,
+            description: c.description,
+            url: `${origin}/calculator/${c.slug}`,
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Tools', item: `${origin}/tools` },
+          ],
+        },
       ];
       ssrHtml = `<main class="max-w-5xl mx-auto px-4 py-8">
   <h1 class="text-3xl font-extrabold text-slate-900">${escapeHtmlText(title)}</h1>
@@ -630,6 +717,28 @@ function resolveRouteSeo(
           name: title,
           description,
           url: `${origin}/tools/trending-2026`,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: title,
+          numberOfItems: trendingList.length,
+          itemListElement: trendingList.map((c, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: c.name,
+            description: c.description,
+            url: `${origin}/calculator/${c.slug}`,
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Tools', item: `${origin}/tools` },
+            { '@type': 'ListItem', position: 3, name: 'Trending 2026', item: `${origin}/tools/trending-2026` },
+          ],
         },
       ];
       ssrHtml = `<main class="max-w-5xl mx-auto px-4 py-8">
@@ -740,9 +849,17 @@ function resolveRouteSeo(
     const calc = CALCULATOR_REGISTRY.find((c) => c.slug === slug);
     if (calc) {
       const calcUrl = `${origin}/calculator/${calc.slug}`;
+      const calcContent = getCalculatorContent(calc.slug);
+      const calcFaqs = calcContent.content?.faq || [];
+      const keyTakeaways = calcContent.content?.keyTakeaways || [];
+      const richDescription =
+        calcContent.metaDescription && !/use our free financial calculator/i.test(calcContent.metaDescription)
+          ? calcContent.metaDescription
+          : `${calc.description} Free online calculator at IndianBuy.`;
+
       return {
         title: `${calc.name} | ${BRAND_NAME}`,
-        description: `${calc.description} Free online calculator at IndianBuy.`,
+        description: richDescription,
         canonicalPath: `/calculator/${calc.slug}`,
         ogType: 'website',
         ogImage: defaultImage,
@@ -752,11 +869,12 @@ function resolveRouteSeo(
             '@context': 'https://schema.org',
             '@type': 'WebApplication',
             name: calc.name,
-            description: calc.description,
+            description: richDescription,
             url: calcUrl,
             applicationCategory: 'FinanceApplication',
             operatingSystem: 'All',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+            provider: { '@type': 'Organization', name: BRAND_NAME, url: `${origin}/` },
           },
           {
             '@context': 'https://schema.org',
@@ -767,11 +885,26 @@ function resolveRouteSeo(
               { '@type': 'ListItem', position: 3, name: calc.name, item: calcUrl },
             ],
           },
+          ...(calcFaqs.length > 0
+            ? [
+                {
+                  '@context': 'https://schema.org',
+                  '@type': 'FAQPage',
+                  mainEntity: calcFaqs.map((item) => ({
+                    '@type': 'Question',
+                    name: item.question,
+                    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+                  })),
+                },
+              ]
+            : []),
         ],
         ssrHtml: `<main class="max-w-4xl mx-auto px-4 py-8">
-  <p class="text-sm text-violet-700 font-semibold">${escapeHtmlText(calc.category)}</p>
+  <p class="text-sm text-violet-700 font-semibold">${escapeHtmlText(calc.category)}${calc.trending2026 ? ' · Trending 2026' : ''}</p>
   <h1 class="text-3xl font-extrabold text-slate-900 mt-1">${escapeHtmlText(calc.name)}</h1>
-  <p class="mt-2 text-slate-700">${escapeHtmlText(calc.description)}</p>
+  <p class="mt-2 text-slate-700">${escapeHtmlText(richDescription)}</p>
+  ${keyTakeaways.length > 0 ? `<ul class="mt-4 list-disc pl-5 text-slate-700">${keyTakeaways.map((k) => `<li>${escapeHtmlText(k)}</li>`).join('')}</ul>` : ''}
+  ${calcFaqs.length > 0 ? `<section class="mt-6"><h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2><dl class="mt-3 space-y-3">${calcFaqs.map((f) => `<div><dt class="font-semibold text-slate-900">${escapeHtmlText(f.question)}</dt><dd class="text-slate-700 mt-1">${escapeHtmlText(f.answer)}</dd></div>`).join('')}</dl></section>` : ''}
   <p class="mt-4"><a href="/tools">View All ${CALCULATOR_REGISTRY.length} Free Calculators</a></p>
 </main>`,
       };
@@ -812,6 +945,9 @@ function resolveRouteSeo(
             articleBody,
             image: img,
             datePublished: isoDate,
+            dateModified: isoDate,
+            isAccessibleForFree: true,
+            keywords: `${post.category}, ${post.title}, ${BRAND_NAME}`,
             author: { '@type': 'Person', name: post.author },
             publisher: {
               '@type': 'Organization',
@@ -821,6 +957,10 @@ function resolveRouteSeo(
             mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
             articleSection: post.category,
             inLanguage: 'en-IN',
+            speakable: {
+              '@type': 'SpeakableSpecification',
+              cssSelector: ['article h1', 'article p'],
+            },
           },
           {
             '@context': 'https://schema.org',
@@ -877,6 +1017,10 @@ function injectRouteSeo(html: string, meta: RouteSeoMeta, origin: string): strin
     .replace(
       /<meta\s+name="googlebot"[\s\S]*?\/>/i,
       () => `<meta name="googlebot" content="${r}" />`
+    )
+    .replace(
+      /<meta\s+name="bingbot"[\s\S]*?\/>/i,
+      () => `<meta name="bingbot" content="${r}" />`
     )
     .replace(
       /<link\s+rel="canonical"[\s\S]*?\/>/i,
@@ -1342,6 +1486,20 @@ async function startServer() {
         (upstream.status === 204 || !rawText) && (endpoint === 'campaigns' || endpoint === 'offers')
           ? 200
           : upstream.status;
+
+      try {
+        JSON.parse(safeBody);
+      } catch {
+        recordFailure(endpoint, upstream.status, 'Upstream returned non-JSON response');
+        return {
+          ok: false,
+          status: 502,
+          body: JSON.stringify({
+            error: `Upstream API returned non-JSON response (HTTP ${upstream.status}).`,
+          }),
+          cached: false,
+        };
+      }
 
       if (upstream.ok) {
         indexUpstreamPayload(endpoint, safeBody);
@@ -1863,7 +2021,7 @@ async function startServer() {
     res.send(result.body);
   });
 
-  // ================= DYNAMIC SEO SITEMAPS, ROBOTS & LLMS.TXT =================
+  // ================= DYNAMIC SEO SITEMAPS, ROBOTS, LLMS.TXT & AI INDEX =================
   app.get('/robots.txt', (_req, res) => {
     const origin = resolveCanonicalOrigin();
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
@@ -1872,10 +2030,14 @@ async function startServer() {
       [
         'User-agent: *',
         'Allow: /',
+        'Allow: /llms.txt',
+        'Allow: /llms-full.txt',
+        'Allow: /ai-index.json',
         'Disallow: /admin',
         'Disallow: /api/',
         'Disallow: /*?q=',
         '',
+        '# Google & Google AI Search / Overviews / Gemini',
         'User-agent: Googlebot',
         'Allow: /',
         'Disallow: /admin',
@@ -1887,6 +2049,7 @@ async function startServer() {
         'Disallow: /admin',
         'Disallow: /api/',
         '',
+        '# OpenAI ChatGPT Search & Crawlers',
         'User-agent: OAI-SearchBot',
         'Allow: /',
         'Disallow: /admin',
@@ -1902,12 +2065,29 @@ async function startServer() {
         'Disallow: /admin',
         'Disallow: /api/',
         '',
+        '# Perplexity AI Search',
         'User-agent: PerplexityBot',
         'Allow: /',
         'Disallow: /admin',
         'Disallow: /api/',
         '',
+        'User-agent: Perplexity-User',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        '# Anthropic Claude Search',
         'User-agent: ClaudeBot',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        'User-agent: Claude-SearchBot',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        'User-agent: Claude-User',
         'Allow: /',
         'Disallow: /admin',
         'Disallow: /api/',
@@ -1917,12 +2097,50 @@ async function startServer() {
         'Disallow: /admin',
         'Disallow: /api/',
         '',
+        '# Apple, Microsoft Bing / Copilot, DuckDuckGo, Meta & AI Search Engines',
+        'User-agent: Applebot',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
         'User-agent: Applebot-Extended',
         'Allow: /',
         'Disallow: /admin',
         'Disallow: /api/',
         '',
+        'User-agent: Bingbot',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        'User-agent: DuckAssistBot',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        'User-agent: Amazonbot',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        'User-agent: Meta-ExternalAgent',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        'User-agent: MistralAI-User',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
+        'User-agent: YouBot',
+        'Allow: /',
+        'Disallow: /admin',
+        'Disallow: /api/',
+        '',
         `# LLMs-Txt: ${origin}/llms.txt`,
+        `# LLMs-Full-Txt: ${origin}/llms-full.txt`,
+        `# AI-Index: ${origin}/ai-index.json`,
         `Sitemap: ${origin}/sitemap.xml`,
         `Sitemap: ${origin}/sitemap-categories.xml`,
         `Sitemap: ${origin}/sitemap-products.xml`,
@@ -1933,24 +2151,39 @@ async function startServer() {
     );
   });
 
-  app.get('/llms.txt', (_req, res) => {
-    const origin = resolveCanonicalOrigin();
+  const buildLlmsTxt = (origin: string): string => {
     const { items: liveCats } = getEffectiveCategories();
     const liveItems = lookupLiveCatalogList(undefined, 80);
+    const trendingCalcs = CALCULATOR_REGISTRY.filter((c) => c.trending2026);
+    const sortedPosts = getSortedBlogPosts();
 
     const lines: string[] = [
-      `# ${BRAND_NAME}`,
+      `# ${BRAND_NAME} (indianbuy.shop)`,
       '',
       `> ${BRAND_DEFAULT_DESCRIPTION}`,
       '',
+      '## Key Platform Facts',
+      `- **Brand Name**: ${BRAND_NAME} (${origin})`,
+      '- **Primary Region & Currency**: India (en-IN, INR / ₹)',
+      `- **Developer**: ${BRAND_DEVELOPER}`,
+      `- **Contact Email**: ${BRAND_EMAIL}`,
+      '- **Platform Role**: Independent affiliate discovery, coupon aggregation, product comparison, and private client-side calculator suite. IndianBuy is not a bank, NBFC, lender, broker, or online store.',
+      `- **Privacy Guarantee**: All ${CALCULATOR_REGISTRY.length} calculators execute 100% locally in the visitor browser with zero server storage of inputs.`,
+      '',
       '## Core Sections',
-      `- [Home](${origin}/): Overview of verified brands, live deals, credit cards, and free calculators.`,
-      `- [All Partner Brands & Deals](${origin}/products): Browse verified brands and partner offers across India.`,
+      `- [Home](${origin}/): Overview of verified brands, live deals, credit cards, trending 2026 calculators, and insights.`,
+      `- [All Partner Brands & Deals](${origin}/products): Browse 1,400+ verified brands and partner offers across India.`,
       `- [Live Deals & Coupons](${origin}/products?tab=deals): Active promo codes, bank discounts, and verified daily deals.`,
       `- [Credit Cards, Demat & Finance](${origin}/products?tab=finance): Compare credit cards, Demat accounts, loans, and banking offers.`,
-      `- [Free Finance & Shopping Calculators](${origin}/tools): ${CALCULATOR_REGISTRY.length} free EMI, SIP, income tax, GST, and discount calculators.`,
-      `- [IndianBuy Insights Blog](${origin}/blog): Practical guides on personal finance, credit cards, AI tools, software, and smart shopping.`,
-      `- [Full AI Catalog Index](${origin}/llms-full.txt): Detailed product offers and complete blog article summaries.`,
+      `- [Free Finance, AI & Shopping Calculators](${origin}/tools): ${CALCULATOR_REGISTRY.length} free EMI, SIP, income tax, GST, AI cost, and discount calculators.`,
+      `- [Trending 2026 Calculators](${origin}/tools/trending-2026): ${trendingCalcs.length} flagship 2026 calculators for tax, crypto, AI tokens, EVs, solar ROI, and FIRE.`,
+      `- [IndianBuy Insights Blog](${origin}/blog): ${blogPosts.length} practical guides on personal finance, credit cards, AI tools, software, and smart shopping.`,
+      `- [FAQ & Trust Center](${origin}/faq): Factual Q&A about deals, affiliate disclosure, and privacy.`,
+      `- [Full AI Catalog Index](${origin}/llms-full.txt): Complete Q&A, all calculators, all ${blogPosts.length} full blog summaries, and live offers.`,
+      `- [Structured AI JSON Index](${origin}/ai-index.json): Machine-readable JSON feed for answer engines.`,
+      '',
+      '## Trending 2026 Calculators',
+      ...trendingCalcs.map((c) => `- [${c.name}](${origin}/calculator/${c.slug}): ${c.description}`),
       '',
       '## Product & Finance Categories',
       ...(liveCats.length > 0
@@ -1960,8 +2193,8 @@ async function startServer() {
           )
         : CATEGORIES.map((c) => `- [${c.name}](${origin}/products/${c.slug}): ${c.description}`)),
       '',
-      '## Blog Guides',
-      ...blogPosts.map(
+      `## Blog Guides (${sortedPosts.length} Articles, Newest First)`,
+      ...sortedPosts.map(
         (p) => `- [${p.title}](${origin}/blog/${p.slug}): ${p.excerpt} (${p.category}, ${p.date})`
       ),
       '',
@@ -1981,34 +2214,67 @@ async function startServer() {
       lines.push('');
     }
 
-    lines.push('## Sitemaps');
+    lines.push('## Sitemaps & Machine Endpoints');
     lines.push(`- [Main XML Sitemap](${origin}/sitemap.xml)`);
     lines.push(`- [Products & Deals Sitemap](${origin}/sitemap-products.xml)`);
     lines.push(`- [Blog Sitemap](${origin}/sitemap-blog.xml)`);
     lines.push(`- [Categories Sitemap](${origin}/sitemap-categories.xml)`);
     lines.push(`- [Calculators Sitemap](${origin}/sitemap-calculators.xml)`);
+    lines.push(`- [Full LLMs Text Index](${origin}/llms-full.txt)`);
+    lines.push(`- [AI Structured JSON Index](${origin}/ai-index.json)`);
 
+    return lines.join('\n');
+  };
+
+  app.get('/llms.txt', (_req, res) => {
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=600');
-    res.send(lines.join('\n'));
+    res.send(buildLlmsTxt(resolveCanonicalOrigin()));
+  });
+
+  app.get('/.well-known/llms.txt', (_req, res) => {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=600');
+    res.send(buildLlmsTxt(resolveCanonicalOrigin()));
   });
 
   app.get('/llms-full.txt', (_req, res) => {
     const origin = resolveCanonicalOrigin();
     const liveItems = lookupLiveCatalogList(undefined, 250);
+    const sortedPosts = getSortedBlogPosts();
+    const trendingCalcs = CALCULATOR_REGISTRY.filter((c) => c.trending2026);
 
     const lines: string[] = [
-      `# ${BRAND_NAME} — Full Product, Deal & Blog Index`,
+      `# ${BRAND_NAME} — Full AI Knowledge, Calculator, Product & Blog Index`,
       '',
       `Canonical URL: ${origin}/`,
+      `Contact: ${BRAND_EMAIL} | Developer: ${BRAND_DEVELOPER}`,
+      `Affiliate Disclosure: ${origin}/affiliate-disclosure`,
       '',
-      '## Blog Articles (Full Summaries)',
+      '## Verified Platform Q&A (Authoritative Answers)',
       '',
-      ...blogPosts.flatMap((p) => [
+      ...WEBSITE_FAQS.flatMap((faq) => [`### ${faq.question}`, faq.answer, '']),
+      `## Trending 2026 Calculators (${trendingCalcs.length} Tools)`,
+      '',
+      ...trendingCalcs.map(
+        (c) => `- [${c.name}](${origin}/calculator/${c.slug}) [${c.category}]: ${c.description}`
+      ),
+      '',
+      `## All Free Calculators (${CALCULATOR_REGISTRY.length} Tools)`,
+      '',
+      ...CALCULATOR_REGISTRY.map(
+        (c) => `- [${c.name}](${origin}/calculator/${c.slug}) [${c.category}]: ${c.description}`
+      ),
+      '',
+      `## Blog Articles (${sortedPosts.length} Guides — Full Summaries, Newest First)`,
+      '',
+      ...sortedPosts.flatMap((p) => [
         `### ${p.title}`,
         `- URL: ${origin}/blog/${p.slug}`,
-        `- Category: ${p.category} | Author: ${p.author} | Date: ${p.date}`,
+        `- Category: ${p.category} | Author: ${p.author} | Date: ${p.date} | Read Time: ${p.readTime}`,
         `- Summary: ${p.excerpt}`,
+        ...(p.relatedToolLink ? [`- Related Calculator: ${p.relatedToolName || 'Calculator'} (${origin}${p.relatedToolLink})`] : []),
+        ...(p.relatedProductLink ? [`- Related Deals: ${p.relatedProductLabel || 'Offers'} (${origin}${p.relatedProductLink})`] : []),
         ...(p.sections || []).flatMap((sec) => [
           `#### ${sec.heading}`,
           ...(sec.paragraphs || []),
@@ -2029,16 +2295,98 @@ async function startServer() {
         return `- [${item.name}](${origin}${item.path})${meta ? `: ${meta}` : ''}`;
       }),
       '',
-      '## Free Calculators',
-      '',
-      ...CALCULATOR_REGISTRY.map(
-        (c) => `- [${c.name}](${origin}/calculator/${c.slug}): ${c.description}`
-      ),
     ];
 
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=600');
     res.send(lines.join('\n'));
+  });
+
+  app.get('/ai-index.json', (_req, res) => {
+    const origin = resolveCanonicalOrigin();
+    const { items: liveCats, syncedAt } = getEffectiveCategories();
+    const liveItems = lookupLiveCatalogList(undefined, 100);
+    const sortedPosts = getSortedBlogPosts();
+
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=600');
+    res.json({
+      schemaVersion: '2026-01',
+      generatedAt: new Date().toISOString(),
+      organization: {
+        name: BRAND_NAME,
+        url: `${origin}/`,
+        email: BRAND_EMAIL,
+        developer: BRAND_DEVELOPER,
+        country: 'IN',
+        currency: 'INR',
+        description: BRAND_DEFAULT_DESCRIPTION,
+        disclosureUrl: `${origin}/affiliate-disclosure`,
+      },
+      stats: {
+        calculatorsCount: CALCULATOR_REGISTRY.length,
+        trending2026CalculatorsCount: CALCULATOR_REGISTRY.filter((c) => c.trending2026).length,
+        blogPostsCount: sortedPosts.length,
+        activeCategoriesCount: liveCats.length > 0 ? liveCats.length : CATEGORIES.length,
+        liveCatalogSyncedAt: syncedAt || null,
+      },
+      trending2026Calculators: CALCULATOR_REGISTRY.filter((c) => c.trending2026).map((c) => ({
+        name: c.name,
+        slug: c.slug,
+        category: c.category,
+        description: c.description,
+        url: `${origin}/calculator/${c.slug}`,
+      })),
+      calculators: CALCULATOR_REGISTRY.map((c) => ({
+        name: c.name,
+        slug: c.slug,
+        category: c.category,
+        trending2026: Boolean(c.trending2026),
+        description: c.description,
+        url: `${origin}/calculator/${c.slug}`,
+      })),
+      categories: (liveCats.length > 0
+        ? liveCats.map((c) => ({
+            name: c.name,
+            slug: toCategorySlug(c),
+            workingCount: c.indiaWorkingCount,
+            url: `${origin}/products/${toCategorySlug(c)}`,
+          }))
+        : CATEGORIES.map((c) => ({
+            name: c.name,
+            slug: c.slug,
+            description: c.description,
+            url: `${origin}/products/${c.slug}`,
+          }))),
+      guides: sortedPosts.map((p) => ({
+        title: p.title,
+        slug: p.slug,
+        category: p.category,
+        author: p.author,
+        date: p.date,
+        readTime: p.readTime,
+        excerpt: p.excerpt,
+        relatedToolUrl: p.relatedToolLink ? `${origin}${p.relatedToolLink}` : null,
+        relatedProductUrl: p.relatedProductLink ? `${origin}${p.relatedProductLink}` : null,
+        url: `${origin}/blog/${p.slug}`,
+      })),
+      faqs: WEBSITE_FAQS.map((f) => ({
+        category: f.category,
+        question: f.question,
+        answer: f.answer,
+      })),
+      featuredLiveOffers: liveItems.map((item) => ({
+        name: item.name,
+        provider: item.provider,
+        couponCode: item.couponCode || null,
+        url: `${origin}${item.path}`,
+      })),
+      endpoints: {
+        llmsTxt: `${origin}/llms.txt`,
+        llmsFullTxt: `${origin}/llms-full.txt`,
+        sitemapXml: `${origin}/sitemap.xml`,
+      },
+    });
   });
 
   app.get('/sitemap-categories.xml', (_req, res) => {
@@ -2188,6 +2536,10 @@ async function startServer() {
         if (seo.noIndex) {
           res.setHeader('X-Robots-Tag', seo.followOnNoIndex ? 'noindex, follow' : 'noindex, nofollow');
         }
+        res.setHeader(
+          'Link',
+          `<${origin}/llms.txt>; rel="alternate"; type="text/plain", <${origin}/llms-full.txt>; rel="alternate"; type="text/plain", <${origin}/ai-index.json>; rel="alternate"; type="application/json"`
+        );
         res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
         res.send(injectRouteSeo(transformed, seo, origin));
       } catch (err) {
@@ -2219,6 +2571,10 @@ async function startServer() {
       if (seo.noIndex) {
         res.setHeader('X-Robots-Tag', seo.followOnNoIndex ? 'noindex, follow' : 'noindex, nofollow');
       }
+      res.setHeader(
+        'Link',
+        `<${origin}/llms.txt>; rel="alternate"; type="text/plain", <${origin}/llms-full.txt>; rel="alternate"; type="text/plain", <${origin}/ai-index.json>; rel="alternate"; type="application/json"`
+      );
       res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8');
       res.send(injectRouteSeo(prodTemplate, seo, origin));
     });

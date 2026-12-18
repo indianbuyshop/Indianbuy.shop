@@ -75,6 +75,7 @@ import ScrollingDealsStrip from '../components/ScrollingDealsStrip';
 import FaqAccordion from '../components/FaqAccordion';
 import { WEBSITE_FAQS, getProductDisplaySubtitle } from '../data/faqs';
 import { updatePageSeo, getSiteOrigin } from '../utils/seo';
+import { readJsonSafe } from '../utils/http';
 import { copyTextToClipboard } from '../utils/clipboard';
 import { shareLink } from '../utils/share';
 import { getProductCtaLabel } from '../utils/cta';
@@ -236,7 +237,11 @@ const Home: React.FC = () => {
         totalCount: 0,
       })),
       fetch('/api/site-config')
-        .then((r) => (r.ok ? r.json() : null))
+        .then(async (r) => {
+          if (!r.ok) return null;
+          const { data } = await readJsonSafe<{ featuredNote?: string; heroTagline?: string }>(r);
+          return data;
+        })
         .catch(() => null),
     ]).then(([brandRes, offerRes, configRes]) => {
       if (cancelled) return;

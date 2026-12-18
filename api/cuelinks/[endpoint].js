@@ -3,20 +3,36 @@ const ALLOWED_ENDPOINTS = new Set(['campaigns', 'offers']);
 const CATEGORY_ID_ALIASES = { 23: 7 };
 const CANONICAL_CATEGORY_NAMES = { 7: 'Food & Grocery' };
 const MIN_WORKING_INDIA_ITEMS = 2;
+const CATEGORY_SCAN_DEADLINE_MS = 7500;
+const UPSTREAM_TIMEOUT_MS = 8000;
 
-async function fetchJsonPage(apiKey, endpoint, page) {
-  const url = `${CUELINKS_BASE_URL}/${endpoint}.json?page=${page}&per_page=100`;
-  const upstream = await fetch(url, {
-    method: 'GET',
-    headers: {
-      Authorization: `Token token="${apiKey}"`,
-      Accept: 'application/json',
-    },
-  });
-  if (!upstream.ok) return null;
-  const raw = (await upstream.text()).trim();
-  if (!raw) return endpoint === 'campaigns' ? { campaigns: [] } : { offers: [], total_count: 0 };
+async function fetchWithTimeout(url, options = {}, timeoutMs = UPSTREAM_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchJsonPage(apiKey, endpoint, page, timeoutMs = 4000) {
+  const url = `${CUELINKS_BASE_URL}/${endpoint}.json?page=${page}&per_page=100`;
+  try {
+    const upstream = await fetchWithTimeout(
+      url,
+      {
+        method: 'GET',
+        headers: {
+          Authorization: `Token token="${apiKey}"`,
+          Accept: 'application/json',
+        },
+      },
+      timeoutMs
+    );
+    if (!upstream.ok) return null;
+    const raw = (await upstream.text()).trim();
+    if (!raw) return endpoint === 'campaigns' ? { campaigns: [] } : { offers: [], total_count: 0 };
     return JSON.parse(raw);
   } catch {
     return null;
@@ -30,6 +46,7 @@ async function handleCategories(apiKey, res) {
     return;
   }
 
+  const deadline = Date.now() + CATEGORY_SCAN_DEADLINE_MS;
   const names = new Map();
   const campIdsByCat = new Map();
   const indiaCampIdsByCat = new Map();
@@ -38,8 +55,12 @@ async function handleCategories(apiKey, res) {
   let okPages = 0;
 
   for (let start = 1; start <= 25; start += 5) {
+    const remaining = deadline - Date.now();
+    if (remaining < 800) break;
     const pages = [start, start + 1, start + 2, start + 3, start + 4].filter((p) => p <= 25);
-    const results = await Promise.all(pages.map((p) => fetchJsonPage(apiKey, 'campaigns', p)));
+    const results = await Promise.all(
+      pages.map((p) => fetchJsonPage(apiKey, 'campaigns', p, Math.min(3500, remaining)))
+    );
     let done = false;
     for (const parsed of results) {
       if (!parsed) {
@@ -80,8 +101,12 @@ async function handleCategories(apiKey, res) {
   }
 
   for (let start = 1; start <= 20; start += 5) {
+    const remaining = deadline - Date.now();
+    if (remaining < 800) break;
     const pages = [start, start + 1, start + 2, start + 3, start + 4].filter((p) => p <= 20);
-    const results = await Promise.all(pages.map((p) => fetchJsonPage(apiKey, 'offers', p)));
+    const results = await Promise.all(
+      pages.map((p) => fetchJsonPage(apiKey, 'offers', p, Math.min(3500, remaining)))
+    );
     let done = false;
     for (let i = 0; i < results.length; i++) {
       const parsed = results[i];
@@ -152,15 +177,30 @@ async function handleCategories(apiKey, res) {
   });
 }
 
-export default async function handler(req, res) {
-  const endpointParam = Array.isArray(req.query.endpoint)
+function resolveEndpoint(req) {
+  const endpointParam = Array.isArray(req.query?.endpoint)
     ? req.query.endpoint[0]
-    : req.query.endpoint || '';
-  const endpoint = String(endpointParam).replace(/\.json$/, '');
+    : req.query?.endpoint || '';
+  if (endpointParam) {
+    return String(endpointParam).replace(/\.json$/, '').toLowerCase();
+  }
+  try {
+    const pathname = new URL(req.url || '', 'http://localhost').pathname;
+    const match = pathname.match(/^\/api\/cuelinks\/([^/]+)/);
+    return match ? match[1].replace(/\.json$/, '').toLowerCase() : '';
+  } catch {
+    return '';
+  }
+}
 
-  const apiKey = process.env.CUELINKS_API_KEY || '';
+export default async function handler(req, res) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+  const endpoint = resolveEndpoint(req);
+  const apiKey = (process.env.CUELINKS_API_KEY || '').trim();
 
   if (endpoint === 'status') {
+    res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({
       configured: Boolean(apiKey),
       source: apiKey ? 'server' : 'none',
@@ -168,10 +208,23 @@ export default async function handler(req, res) {
     return;
   }
 
+  if (endpoint === 'item') {
+    const kind = String(Array.isArray(req.query?.type) ? req.query.type[0] : req.query?.type || '').toLowerCase();
+    const rawId = String(Array.isArray(req.query?.id) ? req.query.id[0] : req.query?.id || '');
+    res.setHeader('Cache-Control', 'no-store');
+    if ((kind !== 'brand' && kind !== 'deal') || !/^\d{1,12}$/.test(rawId)) {
+      res.status(400).json({ error: 'Invalid catalog item request' });
+      return;
+    }
+    res.status(404).json({ error: 'Product not cached in serverless edge' });
+    return;
+  }
+
   if (endpoint === 'categories') {
     try {
       await handleCategories(apiKey, res);
     } catch (err) {
+      res.setHeader('Cache-Control', 'no-store');
       res.status(502).json({
         error: 'Failed to load live categories',
         details: err instanceof Error ? err.message : 'Unknown error',
@@ -181,17 +234,19 @@ export default async function handler(req, res) {
   }
 
   if (!ALLOWED_ENDPOINTS.has(endpoint)) {
+    res.setHeader('Cache-Control', 'no-store');
     res.status(404).json({ error: 'Unsupported Cuelinks endpoint' });
     return;
   }
 
   if (!apiKey) {
+    res.setHeader('Cache-Control', 'no-store');
     res.status(503).json({ error: 'CUELINKS_API_KEY is not configured on the server.' });
     return;
   }
 
   const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(req.query)) {
+  for (const [key, value] of Object.entries(req.query || {})) {
     if (key === 'endpoint') continue;
     if (Array.isArray(value)) {
       value.forEach((v) => params.append(key, String(v)));
@@ -204,7 +259,7 @@ export default async function handler(req, res) {
   const upstreamUrl = `${CUELINKS_BASE_URL}/${endpoint}.json${queryStr ? `?${queryStr}` : ''}`;
 
   try {
-    const upstream = await fetch(upstreamUrl, {
+    const upstream = await fetchWithTimeout(upstreamUrl, {
       method: 'GET',
       headers: {
         Authorization: `Token token="${apiKey}"`,
@@ -213,7 +268,8 @@ export default async function handler(req, res) {
     });
 
     const rawText = (await upstream.text()).trim();
-    if (!rawText) {
+    if (!rawText || upstream.status === 204) {
+      res.setHeader('Cache-Control', 'no-store');
       if (endpoint === 'campaigns') {
         res.status(200).json({ campaigns: [] });
         return;
@@ -226,10 +282,24 @@ export default async function handler(req, res) {
       return;
     }
 
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
-    res.status(upstream.status).send(rawText);
+    let parsed;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      res.setHeader('Cache-Control', 'no-store');
+      res.status(502).json({
+        error: `Upstream API returned non-JSON response (HTTP ${upstream.status}).`,
+      });
+      return;
+    }
+
+    res.setHeader(
+      'Cache-Control',
+      upstream.ok ? 's-maxage=300, stale-while-revalidate=600' : 'no-store'
+    );
+    res.status(upstream.status).json(parsed);
   } catch (err) {
+    res.setHeader('Cache-Control', 'no-store');
     res.status(502).json({
       error: 'Failed to reach Cuelinks API',
       details: err instanceof Error ? err.message : 'Unknown error',

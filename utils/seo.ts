@@ -96,6 +96,7 @@ export function updatePageSeo(config: PageSeoConfig) {
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
   upsertMeta('meta[name="robots"]', { name: 'robots' }, robotsValue);
   upsertMeta('meta[name="googlebot"]', { name: 'googlebot' }, robotsValue);
+  upsertMeta('meta[name="bingbot"]', { name: 'bingbot' }, robotsValue);
 
   // Open Graph
   upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name' }, BRAND_NAME);

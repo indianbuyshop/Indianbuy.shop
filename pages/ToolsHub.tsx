@@ -14,7 +14,7 @@ import {
   Flame,
 } from 'lucide-react';
 import { CALCULATOR_REGISTRY } from '../data/calculatorRegistry';
-import { updatePageSeo } from '../utils/seo';
+import { getSiteOrigin, updatePageSeo } from '../utils/seo';
 
 const ToolsHub: React.FC = () => {
   const { categorySlug } = useParams();
@@ -203,16 +203,61 @@ const ToolsHub: React.FC = () => {
         : null;
 
   useEffect(() => {
+    const origin = getSiteOrigin();
+    const canonicalPath = categorySlug ? `/tools/${categorySlug}` : '/tools';
+    const pageTitle = activeCategory
+      ? `${activeCategory.fullTitle} | IndianBuy`
+      : `${CALCULATOR_REGISTRY.length} Free Finance, AI & Shopping Calculators | IndianBuy`;
+    const pageDescription = activeCategory
+      ? `Use free ${activeCategory.fullTitle.toLowerCase()} with instant INR breakdowns and formulas on IndianBuy.`
+      : `Use ${CALCULATOR_REGISTRY.length} free 2026 Indian EMI, SIP, new tax regime, crypto tax, AI token, EV vs petrol, solar ROI, and shopping discount calculators on IndianBuy.`;
+    const listedTools = activeCategory
+      ? activeCategory.tools
+      : CALCULATOR_REGISTRY.map((c) => ({
+          fullName: c.name,
+          description: c.description,
+          path: `/calculator/${c.slug}`,
+        }));
+
     updatePageSeo({
-      title: activeCategory
-        ? `${activeCategory.fullTitle} | IndianBuy`
-        : `${CALCULATOR_REGISTRY.length} Free Finance, AI & Shopping Calculators | IndianBuy`,
-      description: activeCategory
-        ? `Use free ${activeCategory.fullTitle.toLowerCase()} with instant INR breakdowns and formulas on IndianBuy.`
-        : `Use ${CALCULATOR_REGISTRY.length} free 2026 Indian EMI, SIP, new tax regime, crypto tax, AI token, EV vs petrol, solar ROI, and shopping discount calculators on IndianBuy.`,
-      canonicalPath: categorySlug ? `/tools/${categorySlug}` : '/tools',
+      title: pageTitle,
+      description: pageDescription,
+      canonicalPath,
       keywords:
         'IndianBuy calculators, 2026 new tax regime calculator, AI token cost calculator, crypto tax India calculator, EV vs petrol calculator, EMI calculator India, SIP calculator',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: pageTitle,
+          description: pageDescription,
+          url: `${origin}${canonicalPath}`,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: pageTitle,
+          numberOfItems: listedTools.length,
+          itemListElement: listedTools.map((tool, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: tool.fullName,
+            description: tool.description,
+            url: `${origin}${tool.path}`,
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Tools', item: `${origin}/tools` },
+            ...(activeCategory
+              ? [{ '@type': 'ListItem', position: 3, name: activeCategory.title, item: `${origin}${canonicalPath}` }]
+              : []),
+          ],
+        },
+      ],
     });
     window.scrollTo(0, 0);
   }, [categorySlug, activeCategory]);

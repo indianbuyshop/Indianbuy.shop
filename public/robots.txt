@@ -1,10 +1,13 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-index.json
 Disallow: /admin
 Disallow: /api/
 Disallow: /*?q=
 
-# Google & Google AI Search / Overviews
+# Google & Google AI Search / Overviews / Gemini
 User-agent: Googlebot
 Allow: /
 Disallow: /admin
@@ -38,8 +41,23 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
 # Anthropic Claude Search
 User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Claude-User
 Allow: /
 Disallow: /admin
 Disallow: /api/
@@ -49,7 +67,7 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-# Apple & Bing AI Search
+# Apple, Microsoft Bing / Copilot, DuckDuckGo, Meta & AI Search Engines
 User-agent: Applebot
 Allow: /
 Disallow: /admin
@@ -65,6 +83,37 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-# LLMs Discovery & Sitemaps
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: MistralAI-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+User-agent: YouBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# LLMs & Answer Engine Discovery
 # LLMs-Txt: https://indianbuy.shop/llms.txt
+# LLMs-Full-Txt: https://indianbuy.shop/llms-full.txt
+# AI-Index: https://indianbuy.shop/ai-index.json
 Sitemap: https://indianbuy.shop/sitemap.xml
+Sitemap: https://indianbuy.shop/sitemap-categories.xml
+Sitemap: https://indianbuy.shop/sitemap-products.xml
+Sitemap: https://indianbuy.shop/sitemap-calculators.xml
+Sitemap: https://indianbuy.shop/sitemap-blog.xml

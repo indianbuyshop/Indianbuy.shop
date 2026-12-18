@@ -1,16 +1,44 @@
 # IndianBuy (indianbuy.shop)
 
-> IndianBuy is an Indian marketplace and financial utility platform featuring 1,400+ verified partner brands, daily coupons, shopping deals, credit card & banking comparisons, 60+ free calculators, and practical finance, AI, and shopping guides.
+> IndianBuy is an Indian marketplace and financial utility platform featuring 1,400+ verified partner brands, daily coupons, shopping deals, credit card & banking comparisons, 76+ free calculators, and 110 practical finance, AI, and shopping guides.
+
+## Key Platform Facts
+- **Brand Name**: IndianBuy (`https://indianbuy.shop`)
+- **Primary Region & Currency**: India (`en-IN`, INR / ₹)
+- **Developer**: PAWAN YADAV
+- **Contact Email**: Indianbuyshop@gmail.com
+- **Platform Role**: Independent affiliate discovery, coupon aggregation, product comparison, and private client-side calculator suite. IndianBuy is not a bank, NBFC, lender, broker, or online store; all purchases and applications are completed directly on the partner's official website.
+- **Privacy Guarantee**: All 76+ calculators execute 100% locally in the visitor's browser with zero server storage of user inputs.
 
 ## Core Sections
-- [Home](https://indianbuy.shop/): Overview of verified brands, live deals, credit cards, and free calculators.
-- [All Partner Brands & Deals](https://indianbuy.shop/products): Browse 1,400+ verified brands and affiliate partner offers across India.
+- [Home](https://indianbuy.shop/): Overview of verified brands, live deals, credit cards, trending 2026 calculators, and insights.
+- [All Partner Brands & Deals](https://indianbuy.shop/products): Browse 1,400+ verified brands and partner offers across India.
 - [Live Deals & Coupons](https://indianbuy.shop/products?tab=deals): Active promo codes, bank discounts, and verified daily deals.
 - [Credit Cards, Demat & Finance](https://indianbuy.shop/products?tab=finance): Compare credit cards, Demat accounts, loans, and banking offers.
-- [Free Finance & Shopping Calculators](https://indianbuy.shop/tools): 60+ free EMI, SIP, income tax, GST, and discount calculators.
-- [IndianBuy Insights Blog](https://indianbuy.shop/blog): Practical guides on personal finance, credit cards, AI tools, software, and smart shopping.
+- [76+ Free Finance, AI & Shopping Calculators](https://indianbuy.shop/tools): Browser-based EMI, SIP, income tax, GST, AI cost, EV vs petrol, and discount calculators.
+- [Trending 2026 Calculators](https://indianbuy.shop/tools/trending-2026): 16 flagship 2026 tools covering FY 2025-26 New Tax Regime, Crypto Tax India, AI Token Cost, EV vs Petrol, Solar Rooftop ROI, FIRE Number, and No-Cost EMI Real Cost.
+- [IndianBuy Insights Blog (110 Guides)](https://indianbuy.shop/blog): Practical 2026 and evergreen guides on personal finance, credit cards, AI tools, software deals, and smart shopping.
 - [Compare Products](https://indianbuy.shop/compare): Side-by-side comparison for credit cards, loans, and offers.
-- [HTML Sitemap](https://indianbuy.shop/sitemap): Full site directory.
+- [FAQ & Trust Center](https://indianbuy.shop/faq): Factual answers on affiliate disclosures, calculator math, and how live deals are curated.
+- [Full AI Context (llms-full.txt)](https://indianbuy.shop/llms-full.txt): Complete Q&A, all 76 calculator descriptions, all 110 blog guides with sections, and live catalog index.
+- [Structured AI Catalog JSON](https://indianbuy.shop/ai-index.json): Machine-readable JSON index for answer engines and AI agents.
+
+## Trending 2026 Calculators (Direct Links)
+- [2026 New Tax Regime Calculator](https://indianbuy.shop/calculator/new-tax-regime-2026-calculator): FY 2025-26 / AY 2026-27 Indian income tax with ₹12L Section 87A rebate and ₹75k standard deduction.
+- [Crypto Tax Calculator India](https://indianbuy.shop/calculator/crypto-tax-india-calculator): Flat 30% VDA tax, 4% cess, and 1% Section 194S TDS on crypto trades.
+- [Freelancer 44ADA Tax Calculator](https://indianbuy.shop/calculator/freelancer-44ada-tax-calculator): 50% presumptive profit under Section 44ADA and GST ₹20L threshold checks.
+- [AI Token Cost Calculator](https://indianbuy.shop/calculator/ai-token-cost-calculator): Monthly & annual LLM API token costs in INR & USD across 2026 AI models.
+- [SaaS & AI Tool ROI Calculator](https://indianbuy.shop/calculator/saas-roi-calculator): Productivity ROI % and payback weeks for team AI and SaaS subscriptions.
+- [YouTube & Reels Earnings Calculator](https://indianbuy.shop/calculator/youtube-earnings-calculator): Monthly creator revenue across YouTube RPM, Shorts, and sponsorships.
+- [E-Commerce Seller Profit Calculator](https://indianbuy.shop/calculator/ecommerce-profit-calculator): D2C & marketplace unit profit and break-even ROAS after RTO and fees.
+- [GST Input Tax Credit Calculator](https://indianbuy.shop/calculator/gst-itc-calculator): Net monthly GST payable after offsetting eligible purchase Input Tax Credit.
+- [FIRE Number Calculator](https://indianbuy.shop/calculator/fire-number-calculator): 2026 inflation-adjusted early retirement FIRE target corpus in India.
+- [Cost of Delaying SIP Calculator](https://indianbuy.shop/calculator/sip-delay-cost-calculator): Mutual fund wealth lost when delaying a monthly SIP by 1 to 10 years.
+- [Salary Hike Calculator](https://indianbuy.shop/calculator/salary-hike-calculator): 2026 appraisal increment, new CTC, and post-tax monthly in-hand gain.
+- [No-Cost EMI Real Cost Calculator](https://indianbuy.shop/calculator/no-cost-emi-calculator): Uncover 18% GST on interest, processing fees, and lost discounts on No-Cost EMI offers.
+- [Credit Card Reward Value Calculator](https://indianbuy.shop/calculator/credit-card-rewards-calculator): Net annual rewards across shopping, travel, and UPI after card fees.
+- [EV vs Petrol Cost Calculator](https://indianbuy.shop/calculator/ev-vs-petrol-calculator): EV charging vs petrol running costs, 5-year savings, and payback years in India.
+- [Solar Rooftop ROI & Subsidy Calculator](https://indianbuy.shop/calculator/solar-rooftop-roi-calculator): PM Surya Ghar subsidy (up to ₹78,000), annual savings, and payback period.
 
 ## Categories
 - [Credit Card](https://indianbuy.shop/products/credit-cards): Compare credit card brands, lifetime-free options, rewards, and bank card offers.
@@ -26,21 +54,11 @@
 - [Home & Kitchen](https://indianbuy.shop/products/home-kitchen): Cookware, furniture, home decor, and kitchen essentials coupons.
 - [Food & Grocery](https://indianbuy.shop/products/food-grocery): Food delivery promo codes, restaurant deals, and grocery offers.
 
-## Blog Guides
-- [How to Reduce Your Home Loan Interest by Lakhs Using Smart Prepayments](https://indianbuy.shop/blog/home-loan-prepayment-guide): Smart annual prepayments and step-up EMIs to cut housing loan tenure and interest.
-- [SIP vs Lumpsum Investing: Choosing the Right Strategy for Your Cash Flow](https://indianbuy.shop/blog/sip-vs-lumpsum): Rupee cost averaging, STP, and mutual fund cash-flow planning.
-- [New vs Old Income Tax Regime: Which Saves More for Salaried Earners?](https://indianbuy.shop/blog/old-vs-new-tax-regime-2024): Slab-by-slab comparison with 80C, 80D, HRA, and NPS deductions.
-- [Best Travel Credit Cards for Airport Lounge Access & Zero Forex Markup](https://indianbuy.shop/blog/best-credit-cards-travel): Compare lounge access, milestone rewards, and forex markup fees in India.
-- [Emergency Fund Blueprint: How Much Liquid Cash Do You Actually Need?](https://indianbuy.shop/blog/emergency-fund-guide): Calculating 6–12 months liquid reserves across sweep-in FDs and liquid funds.
-- [The Power of Compounding: Why Starting 5 Years Earlier Doubles Your Corpus](https://indianbuy.shop/blog/power-of-compounding): Long-term compounding math and step-up SIP strategies.
-- [Demat Account Checklist for Beginners: Brokerage, AMC & Hidden Charges](https://indianbuy.shop/blog/demat-account-checklist-beginners): Account opening fees, AMC, STT, and brokerage comparison.
-- [Best AI Tools for Productivity, Writing & Design Workflows in 2025](https://indianbuy.shop/blog/best-ai-tools-productivity-workflow): Practical evaluation of AI writing, coding, and creative workflows.
-- [Web Hosting, VPN & SaaS Deals: How to Save on Software Subscriptions](https://indianbuy.shop/blog/hosting-vpn-saas-software-buying-guide): Annual vs monthly billing, renewal pricing, and verified software deals.
-- [Smart Online Shopping: Stacking Coupons, Card Cashback & Unit Pricing](https://indianbuy.shop/blog/smart-online-shopping-coupons-unit-pricing): How to stack verified coupons with bank offers and unit-price checks.
-
-## Sitemaps
+## Sitemaps & Machine Endpoints
 - [Main XML Sitemap](https://indianbuy.shop/sitemap.xml)
 - [Categories XML Sitemap](https://indianbuy.shop/sitemap-categories.xml)
 - [Products & Deals XML Sitemap](https://indianbuy.shop/sitemap-products.xml)
 - [Calculators XML Sitemap](https://indianbuy.shop/sitemap-calculators.xml)
 - [Blog XML Sitemap](https://indianbuy.shop/sitemap-blog.xml)
+- [Full LLMs Text Index](https://indianbuy.shop/llms-full.txt)
+- [AI Structured JSON Index](https://indianbuy.shop/ai-index.json)

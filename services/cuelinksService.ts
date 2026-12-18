@@ -1,5 +1,6 @@
 import { Product } from '../types';
 import { getProductCtaLabel, inferSmartProductType } from '../utils/cta';
+import { readJsonSafe } from '../utils/http';
 
 export interface CuelinksCategoryRef {
   id: number;
@@ -191,7 +192,7 @@ export function fetchLiveApiCategories(force = false): Promise<CuelinksCategoryM
         notifyCategoryListeners();
         return getAllCuelinksCategories();
       }
-      const data = (await res.json()) as {
+      const { data } = await readJsonSafe<{
         categories?: Array<{
           id: number;
           name: string;
@@ -203,7 +204,12 @@ export function fetchLiveApiCategories(force = false): Promise<CuelinksCategoryM
           totalCount?: number;
         }>;
         synced?: boolean;
-      };
+      }>(res);
+      if (!data) {
+        liveCategoriesAttempted = true;
+        notifyCategoryListeners();
+        return getAllCuelinksCategories();
+      }
 
       const rows = Array.isArray(data.categories) ? data.categories : [];
       if (data.synced) {
@@ -803,7 +809,8 @@ async function fetchExactCatalogItem(
       headers: getRequestHeaders(),
     });
     if (!res.ok) return null;
-    const data = (await res.json()) as { campaign?: CuelinksCampaign; offer?: CuelinksOffer };
+    const { data } = await readJsonSafe<{ campaign?: CuelinksCampaign; offer?: CuelinksOffer }>(res);
+    if (!data) return null;
     if (kind === 'brand' && data.campaign && Number(data.campaign.id) === targetId) {
       return campaignToProduct(data.campaign);
     }
@@ -944,7 +951,8 @@ export async function fetchCuelinksStatus(): Promise<{ configured: boolean; sour
   if (!res.ok) {
     return { configured: false, source: 'none' };
   }
-  return res.json();
+  const { data } = await readJsonSafe<{ configured: boolean; source: string }>(res);
+  return data ?? { configured: false, source: 'none' };
 }
 
 export interface FetchCampaignsParams {
@@ -978,12 +986,16 @@ export async function fetchCuelinksCampaigns(
     headers: getRequestHeaders(),
   });
 
+  const { data } = await readJsonSafe<{ campaigns?: CuelinksCampaign[]; error?: string }>(res);
+
   if (!res.ok) {
-    const errBody = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-    throw new Error(errBody.error || `Failed to load products (${res.status})`);
+    throw new Error(data?.error || `Failed to load products (HTTP ${res.status})`);
   }
 
-  const data = await res.json();
+  if (!data) {
+    throw new Error('API endpoint returned an invalid response. Check Vercel API configuration.');
+  }
+
   const campaigns: CuelinksCampaign[] = Array.isArray(data.campaigns) ? data.campaigns : [];
   const mapped = campaigns
     .map(campaignToProduct)
@@ -1023,12 +1035,20 @@ export async function fetchCuelinksOffers(
     headers: getRequestHeaders(),
   });
 
+  const { data } = await readJsonSafe<{
+    offers?: CuelinksOffer[];
+    total_count?: number;
+    error?: string;
+  }>(res);
+
   if (!res.ok) {
-    const errBody = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-    throw new Error(errBody.error || `Failed to load live deals (${res.status})`);
+    throw new Error(data?.error || `Failed to load live deals (HTTP ${res.status})`);
   }
 
-  const data = await res.json();
+  if (!data) {
+    throw new Error('API endpoint returned an invalid response. Check Vercel API configuration.');
+  }
+
   const offers: CuelinksOffer[] = Array.isArray(data.offers) ? data.offers : [];
   const totalCount = typeof data.total_count === 'number' ? data.total_count : offers.length;
   const mapped = offers
@@ -1071,9 +1091,12 @@ export async function generateCuelinksAffiliateLink(
     }),
   });
 
-  const data: CuelinksLinkResponse = await res.json().catch(() => ({
-    error: `HTTP ${res.status}`,
-  }));
+  const { data: parsed } = await readJsonSafe<CuelinksLinkResponse>(res);
+  const data: CuelinksLinkResponse = parsed ?? {
+    error: res.ok
+      ? 'Link generator API returned an invalid response.'
+      : `HTTP ${res.status}`,
+  };
 
   if (!res.ok || data.error) {
     throw new Error(data.error || 'Could not generate link for this URL.');

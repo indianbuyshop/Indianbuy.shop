@@ -16,7 +16,8 @@
     <meta name="creator" content="PAWAN YADAV" />
     <meta name="application-name" content="IndianBuy" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="geo.region" content="IN" />
     <meta name="geo.placename" content="India" />
     <meta name="color-scheme" content="light" />
@@ -31,6 +32,8 @@
     <link rel="alternate" hreflang="x-default" href="https://indianbuy.shop/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://indianbuy.shop/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs Full Context" href="https://indianbuy.shop/llms-full.txt" />
+    <link rel="alternate" type="application/json" title="AI Structured Catalog" href="https://indianbuy.shop/ai-index.json" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:site_name" content="IndianBuy" />
@@ -84,7 +87,13 @@
             "@type": "Organization",
             "@id": "https://indianbuy.shop/#organization",
             "name": "IndianBuy",
+            "alternateName": "indianbuy.shop",
             "url": "https://indianbuy.shop/",
+            "email": "Indianbuyshop@gmail.com",
+            "founder": {
+              "@type": "Person",
+              "name": "PAWAN YADAV"
+            },
             "logo": {
               "@type": "ImageObject",
               "url": "https://indianbuy.shop/icon-512.png",
@@ -92,7 +101,21 @@
               "height": 512
             },
             "image": "https://indianbuy.shop/og-image.jpg",
-            "description": "IndianBuy helps shoppers compare verified brand deals, daily coupons, credit cards, financial products, and free calculators across India.",
+            "description": "IndianBuy helps shoppers compare verified brand deals, daily coupons, credit cards, financial products, and 76+ free calculators across India.",
+            "areaServed": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "publishingPrinciples": "https://indianbuy.shop/affiliate-disclosure",
+            "knowsAbout": [
+              "Indian Credit Cards",
+              "Personal Finance India",
+              "New Tax Regime 2026",
+              "Mutual Fund SIP Calculators",
+              "Loan EMI & Prepayment",
+              "AI Software Tools & SaaS Deals",
+              "Verified Shopping Coupons India"
+            ],
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "customer support",
@@ -126,7 +149,7 @@
             "url": "https://indianbuy.shop/",
             "applicationCategory": "FinanceApplication",
             "operatingSystem": "All",
-            "description": "Explore verified online brand deals, promo codes, credit card offers, and 75+ free EMI, SIP, GST, AI, and 2026 income tax calculators in India.",
+            "description": "Explore verified online brand deals, promo codes, credit card offers, and 76+ free EMI, SIP, GST, AI token, EV vs petrol, and 2026 income tax calculators in India.",
             "creator": {
               "@type": "Person",
               "name": "PAWAN YADAV"

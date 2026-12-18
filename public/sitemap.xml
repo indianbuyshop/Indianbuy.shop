@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Pages -->
   <url>
     <loc>https://indianbuy.shop/</loc>
     <changefreq>daily</changefreq>
@@ -27,6 +26,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://indianbuy.shop/tools/trending-2026</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://indianbuy.shop/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -41,32 +45,30 @@
     <changefreq>daily</changefreq>
     <priority>0.75</priority>
   </url>
-
-  <!-- Product & Finance Categories -->
   <url>
     <loc>https://indianbuy.shop/products/credit-cards</loc>
     <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/finance</loc>
     <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/ai-tools</loc>
     <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/software</loc>
     <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/education</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/fashion</loc>
@@ -111,40 +113,38 @@
   <url>
     <loc>https://indianbuy.shop/products/sports</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/baby-kids</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/flowers-gifts</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/gaming</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/entertainment</loc>
     <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/books</loc>
     <changefreq>daily</changefreq>
-    <priority>0.75</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://indianbuy.shop/products/others</loc>
     <changefreq>daily</changefreq>
-    <priority>0.75</priority>
+    <priority>0.85</priority>
   </url>
-
-  <!-- Loan Calculators -->
   <url>
     <loc>https://indianbuy.shop/calculator/emi-calculator</loc>
     <changefreq>monthly</changefreq>
@@ -185,8 +185,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Investment Calculators -->
   <url>
     <loc>https://indianbuy.shop/calculator/sip-calculator</loc>
     <changefreq>monthly</changefreq>
@@ -243,6 +241,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://indianbuy.shop/calculator/fire-number-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/sip-delay-cost-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://indianbuy.shop/calculator/compound-interest-calculator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -262,10 +270,28 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Tax & Salary Calculators -->
+  <url>
+    <loc>https://indianbuy.shop/calculator/new-tax-regime-2026-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://indianbuy.shop/calculator/income-tax-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/crypto-tax-india-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/freelancer-44ada-tax-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/salary-hike-calculator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -299,8 +325,26 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Shopping & Savings Calculators -->
+  <url>
+    <loc>https://indianbuy.shop/calculator/no-cost-emi-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/credit-card-rewards-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/ev-vs-petrol-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/solar-rooftop-roi-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://indianbuy.shop/calculator/cashback-calculator</loc>
     <changefreq>monthly</changefreq>
@@ -347,12 +391,30 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://indianbuy.shop/calculator/sales-tax-calculator</loc>
+    <loc>https://indianbuy.shop/calculator/ai-token-cost-calculator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Business & Wealth Calculators -->
+  <url>
+    <loc>https://indianbuy.shop/calculator/youtube-earnings-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/saas-roi-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/ecommerce-profit-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/calculator/gst-itc-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://indianbuy.shop/calculator/roi-calculator</loc>
     <changefreq>monthly</changefreq>
@@ -413,8 +475,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Health & Utility Calculators -->
+  <url>
+    <loc>https://indianbuy.shop/calculator/protein-macro-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://indianbuy.shop/calculator/age-calculator</loc>
     <changefreq>monthly</changefreq>
@@ -450,8 +515,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- Blog Articles -->
+  <url>
+    <loc>https://indianbuy.shop/calculator/sales-tax-calculator</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://indianbuy.shop/blog/home-loan-prepayment-guide</loc>
     <lastmod>2025-01-15</lastmod>
@@ -512,8 +580,606 @@
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
-
-  <!-- Info & Legal Pages -->
+  <url>
+    <loc>https://indianbuy.shop/blog/rupay-upi-credit-cards-2026-guide</loc>
+    <lastmod>2026-01-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/no-cost-emi-vs-instant-card-discount-2026</loc>
+    <lastmod>2026-01-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/zero-forex-markup-credit-cards-india</loc>
+    <lastmod>2026-01-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/cashback-credit-cards-amazon-flipkart-stacking</loc>
+    <lastmod>2026-01-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/credit-card-minimum-due-trap-payoff-plan</loc>
+    <lastmod>2026-01-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/credit-card-annual-fee-waiver-math</loc>
+    <lastmod>2026-02-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/fuel-surcharge-waiver-credit-card-rules</loc>
+    <lastmod>2026-02-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/fd-backed-secured-credit-cards-cibil-score</loc>
+    <lastmod>2026-02-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/utility-bills-fastag-credit-card-rewards</loc>
+    <lastmod>2026-02-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/airport-lounge-access-2026-spend-milestones</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/home-loan-balance-transfer-when-to-switch</loc>
+    <lastmod>2026-03-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/loan-affordability-foir-income-guide</loc>
+    <lastmod>2026-03-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/car-loan-vs-cash-2026-opportunity-cost</loc>
+    <lastmod>2026-03-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/education-loan-emi-section-80e-planning</loc>
+    <lastmod>2026-03-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/personal-loan-vs-credit-card-emi-comparison</loc>
+    <lastmod>2026-03-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/home-loan-amortization-years-1-to-5</loc>
+    <lastmod>2026-03-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ev-loan-vs-petrol-car-financing-2026</loc>
+    <lastmod>2026-03-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/stamp-duty-registration-budget-checklist</loc>
+    <lastmod>2026-03-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/rent-vs-buy-house-metro-cities-india</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/loan-prepayment-vs-mutual-fund-sip</loc>
+    <lastmod>2026-04-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/fire-number-india-2026-early-retirement</loc>
+    <lastmod>2026-04-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/gold-investment-etf-vs-digital-gold-2026</loc>
+    <lastmod>2026-04-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/fd-laddering-strategy-liquidity-yields</loc>
+    <lastmod>2026-04-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/recurring-deposit-vs-short-term-debt-sip</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/nps-tier-1-retirement-annuity-math</loc>
+    <lastmod>2026-05-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/cagr-vs-absolute-return-portfolio-audit</loc>
+    <lastmod>2026-05-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/inflation-impact-on-1-crore-corpus</loc>
+    <lastmod>2026-05-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ppf-15-year-maturity-extension-rules</loc>
+    <lastmod>2026-05-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/sukanya-samriddhi-yojana-education-corpus</loc>
+    <lastmod>2026-05-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/measuring-roi-side-hustles-courses-assets</loc>
+    <lastmod>2026-05-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/zero-brokerage-delivery-hidden-dp-stt-charges</loc>
+    <lastmod>2026-06-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/discount-vs-full-service-demat-brokers-2026</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/intraday-fno-breakeven-points-calculator</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ipo-application-asba-upi-demat-checklist</loc>
+    <lastmod>2026-06-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/crypto-vda-tax-india-30-percent-1-tds</loc>
+    <lastmod>2026-06-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/margin-pledging-collateral-rules-demat</loc>
+    <lastmod>2026-06-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/tracking-personal-net-worth-assets-liabilities</loc>
+    <lastmod>2026-06-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/swp-monthly-income-demat-mutual-funds</loc>
+    <lastmod>2026-07-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/simple-interest-vs-compound-bonds-tbills</loc>
+    <lastmod>2026-07-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/dividend-income-tds-thresholds-investors</loc>
+    <lastmod>2026-07-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/cost-of-delaying-sip-3-to-5-years</loc>
+    <lastmod>2026-07-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/step-up-sip-strategy-annual-increments</loc>
+    <lastmod>2026-07-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/direct-vs-regular-mutual-fund-expense-ratio</loc>
+    <lastmod>2026-07-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/swp-safe-withdrawal-rate-indian-retirees</loc>
+    <lastmod>2026-08-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/elss-vs-ppf-tax-saving-lockin-comparison</loc>
+    <lastmod>2026-08-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/goal-based-sip-home-down-payment-car</loc>
+    <lastmod>2026-08-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/lumpsum-stp-deployment-volatile-markets</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/index-funds-vs-active-large-cap-2026</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/retirement-bucket-strategy-india-guide</loc>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/annual-portfolio-rebalancing-checklist</loc>
+    <lastmod>2026-09-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/new-tax-regime-2026-12-lakh-rebate-guide</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/freelancer-tax-section-44ada-india-2026</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ctc-to-in-hand-salary-breakdown-india</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/salary-hike-appraisal-post-tax-math</loc>
+    <lastmod>2026-09-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/hra-tax-exemption-rules-rent-to-parents</loc>
+    <lastmod>2026-09-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/statutory-gratuity-eligibility-4-years-240-days</loc>
+    <lastmod>2026-09-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/advance-tax-quarterly-deadlines-india</loc>
+    <lastmod>2026-09-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/epf-interest-compounding-vpf-strategy</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/tds-sections-194c-194j-194i-guide</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/daily-protein-macro-budgeting-indian-diet</loc>
+    <lastmod>2026-10-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ev-vs-petrol-car-5-year-savings-india</loc>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/pm-surya-ghar-solar-rooftop-subsidy-2026</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/monthly-fuel-budget-mileage-audit</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/split-group-travel-dining-bills-fairly</loc>
+    <lastmod>2026-10-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/build-emergency-fund-without-stopping-sips</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/sinking-fund-gadgets-festivals-insurance</loc>
+    <lastmod>2026-10-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/term-health-insurance-timing-age-guide</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/bmi-bmr-baseline-fitness-budget-guide</loc>
+    <lastmod>2026-11-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/running-pace-training-without-expensive-gear</loc>
+    <lastmod>2026-11-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/date-milestones-billing-cycles-lockins</loc>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ai-api-token-pricing-2026-cost-guide</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/prompt-caching-context-trimming-ai-bills</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/measuring-ai-saas-seat-roi-payback-weeks</loc>
+    <lastmod>2026-11-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/youtube-shorts-vs-long-form-rpm-india-2026</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ai-coding-assistants-developer-roi-2026</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ai-design-voice-marketing-assets-roi</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ai-writing-seo-workflow-cost-comparison</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/securing-ai-saas-accounts-unique-passwords</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/ai-automation-stack-indian-freelancers-tax</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/eliminating-ai-subscription-fatigue-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/d2c-ecommerce-unit-economics-rto-roas-2026</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/gst-input-tax-credit-itc-saas-sellers</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/saas-digital-product-break-even-analysis</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/gross-margin-vs-markup-pricing-mistakes</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/setting-retail-selling-price-markup-gst</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/cloud-hosting-vps-domain-renewal-checklist</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/vpn-password-hygiene-remote-indian-teams</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/gst-5-12-18-28-invoicing-software-basics</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/saas-growth-churn-percentage-metrics-guide</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/billable-hours-timesheets-consultants-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/discount-plus-gst-checkout-math-india</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/spotting-fake-mrp-discounts-flash-sales</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/quick-commerce-grocery-unit-price-math</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/laptop-smartphone-buying-guide-no-cost-emi</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/international-gadgets-software-forex-savings</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/fashion-beauty-sale-coupon-card-stacking</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/flight-hotel-booking-rewards-vs-coupons</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/dining-food-delivery-passes-worth-it-math</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/invoice-sales-tax-gst-verification-buyers</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://indianbuy.shop/blog/unit-conversion-guide-storage-apparel-gold</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
   <url>
     <loc>https://indianbuy.shop/about</loc>
     <changefreq>monthly</changefreq>

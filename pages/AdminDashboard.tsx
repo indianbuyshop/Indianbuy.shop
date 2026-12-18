@@ -21,6 +21,7 @@ import {
   setSavedSubId,
 } from '../services/cuelinksService';
 import { updatePageSeo } from '../utils/seo';
+import { readJsonSafe } from '../utils/http';
 
 interface AuthStatus {
   envConfigured: boolean;
@@ -91,8 +92,8 @@ const AdminDashboard: React.FC = () => {
     try {
       const res = await fetch('/api/admin/auth-status');
       if (res.ok) {
-        const data: AuthStatus = await res.json();
-        setAuthStatus(data);
+        const { data } = await readJsonSafe<AuthStatus>(res);
+        if (data) setAuthStatus(data);
       }
     } catch {
       toast.error('Could not check admin authentication status.');
@@ -119,7 +120,10 @@ const AdminDashboard: React.FC = () => {
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
       }
-      const data: AdminOverview = await res.json();
+      const { data } = await readJsonSafe<AdminOverview>(res);
+      if (!data) {
+        throw new Error('Admin API returned an invalid response.');
+      }
       setOverview(data);
       setFeaturedNote(data.config?.featuredNote || '');
       setHeroTagline(data.config?.heroTagline || '');
@@ -151,9 +155,9 @@ const AdminDashboard: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode: passcode.trim() }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.token) {
-        throw new Error(data.error || 'Could not initialize admin access.');
+      const { data } = await readJsonSafe<{ token?: string; error?: string }>(res);
+      if (!res.ok || !data?.token) {
+        throw new Error(data?.error || 'Could not initialize admin access.');
       }
       setAdminToken(data.token);
       setPasscode('');
@@ -180,9 +184,9 @@ const AdminDashboard: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode: passcode.trim() }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.token) {
-        throw new Error(data.error || 'Invalid passcode.');
+      const { data } = await readJsonSafe<{ token?: string; error?: string }>(res);
+      if (!res.ok || !data?.token) {
+        throw new Error(data?.error || 'Invalid passcode.');
       }
       setAdminToken(data.token);
       setPasscode('');
@@ -202,8 +206,12 @@ const AdminDashboard: React.FC = () => {
         method: 'POST',
         headers: { Authorization: `Bearer ${adminToken}` },
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Sync failed.');
+      const { data } = await readJsonSafe<{
+        campaignsFetched?: number;
+        offersFetched?: number;
+        error?: string;
+      }>(res);
+      if (!res.ok || !data) throw new Error(data?.error || 'Sync failed.');
       toast.success(
         `Catalog refreshed (${data.campaignsFetched ?? 0} brands, ${data.offersFetched ?? 0} deals)`
       );
@@ -228,8 +236,8 @@ const AdminDashboard: React.FC = () => {
         },
         body: JSON.stringify({ featuredNote, heroTagline }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || 'Could not update configuration.');
+      const { data } = await readJsonSafe<{ error?: string }>(res);
+      if (!res.ok) throw new Error(data?.error || 'Could not update configuration.');
       toast.success('Site configuration saved.');
       await loadOverview(adminToken);
     } catch (err) {

@@ -46,6 +46,9 @@ const BlogPost: React.FC = () => {
             description: post.excerpt,
             image: post.image || `${origin}/og-image.jpg`,
             datePublished: isoDate,
+            dateModified: isoDate,
+            isAccessibleForFree: true,
+            keywords: `${post.category}, ${post.title}, IndianBuy`,
             author: { '@type': 'Person', name: post.author },
             publisher: {
               '@type': 'Organization',
@@ -55,6 +58,10 @@ const BlogPost: React.FC = () => {
             mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
             articleSection: post.category,
             inLanguage: 'en-IN',
+            speakable: {
+              '@type': 'SpeakableSpecification',
+              cssSelector: ['article h1', 'article p'],
+            },
           },
           {
             '@context': 'https://schema.org',
