@@ -1,4 +1,5 @@
 import { BlogPost } from '../types';
+import { extraBlogPosts } from './extraBlogPosts';
 
 export const BLOG_CATEGORIES = [
   'All',
@@ -394,4 +395,5 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  ...extraBlogPosts,
 ];

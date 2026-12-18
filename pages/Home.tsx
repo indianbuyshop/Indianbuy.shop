@@ -56,6 +56,7 @@ import {
 } from '../data/categories';
 import { tools } from '../data/tools';
 import { blogPosts } from '../data/blogPosts';
+import BlogCover from '../components/BlogCover';
 import { Product } from '../types';
 import {
   CuelinksCategoryMeta,
@@ -359,7 +360,7 @@ const Home: React.FC = () => {
     return Array.from(map.values()).slice(0, 6);
   })();
 
-  const latestPosts = blogPosts.slice(0, 3);
+  const latestPosts = [...blogPosts].reverse().slice(0, 3);
 
   return (
     <div className="bg-[#F6F7FB] text-slate-900">
@@ -1092,7 +1093,7 @@ const Home: React.FC = () => {
               to="/blog"
               className="text-violet-700 font-bold hover:text-white flex items-center gap-1.5 bg-violet-50 hover:bg-violet-600 px-4 py-2 rounded-xl border border-violet-200 transition-all text-xs sm:text-sm whitespace-nowrap shrink-0"
             >
-              All Guides <ArrowRight size={15} />
+              All {blogPosts.length} Guides <ArrowRight size={15} />
             </Link>
           </div>
 
@@ -1103,12 +1104,11 @@ const Home: React.FC = () => {
                 to={`/blog/${post.slug}`}
                 className="group bg-[#F6F7FB] hover:bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-violet-300 hover:shadow-lg transition-all flex flex-col"
               >
-                <div className="h-40 overflow-hidden bg-slate-200">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                <div className="h-40 overflow-hidden bg-slate-900">
+                  <BlogCover
+                    post={post}
+                    variant="card"
+                    className="group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="p-5 flex-1 flex flex-col">

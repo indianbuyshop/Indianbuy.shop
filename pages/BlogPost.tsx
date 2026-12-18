@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { blogPosts } from '../data/blogPosts';
+import BlogCover from '../components/BlogCover';
 import { getSiteOrigin, updatePageSeo } from '../utils/seo';
 
 const BlogPost: React.FC = () => {
@@ -115,12 +116,7 @@ const BlogPost: React.FC = () => {
           <article className="lg:col-span-2">
             <div className="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
               <div className="h-64 md:h-96 relative bg-[#090D1A]">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover opacity-85"
-                />
+                <BlogCover post={post} variant="hero" className="opacity-85" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090D1A] via-[#090D1A]/55 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 md:bottom-9 md:left-9 md:right-9 text-white">
                   <span className="bg-gradient-to-r from-violet-600 to-emerald-500 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-3 inline-block">
@@ -289,12 +285,9 @@ const BlogPost: React.FC = () => {
                   {relatedPosts.map((rp) => (
                     <Link to={`/blog/${rp.slug}`} key={rp.id} className="block group">
                       <div className="flex gap-3.5 items-center">
-                        <img
-                          src={rp.image}
-                          alt={rp.title}
-                          referrerPolicy="no-referrer"
-                          className="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-100"
-                        />
+                        <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-slate-100">
+                          <BlogCover post={rp} variant="thumb" />
+                        </div>
                         <div className="min-w-0">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-violet-700">
                             {rp.category}
