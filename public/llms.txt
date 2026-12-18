@@ -1,0 +1,46 @@
+# IndianBuy (indianbuy.shop)
+
+> IndianBuy is an Indian marketplace and financial utility platform featuring 1,400+ verified partner brands, daily coupons, shopping deals, credit card & banking comparisons, 60+ free calculators, and practical finance, AI, and shopping guides.
+
+## Core Sections
+- [Home](https://indianbuy.shop/): Overview of verified brands, live deals, credit cards, and free calculators.
+- [All Partner Brands & Deals](https://indianbuy.shop/products): Browse 1,400+ verified brands and affiliate partner offers across India.
+- [Live Deals & Coupons](https://indianbuy.shop/products?tab=deals): Active promo codes, bank discounts, and verified daily deals.
+- [Credit Cards, Demat & Finance](https://indianbuy.shop/products?tab=finance): Compare credit cards, Demat accounts, loans, and banking offers.
+- [Free Finance & Shopping Calculators](https://indianbuy.shop/tools): 60+ free EMI, SIP, income tax, GST, and discount calculators.
+- [IndianBuy Insights Blog](https://indianbuy.shop/blog): Practical guides on personal finance, credit cards, AI tools, software, and smart shopping.
+- [Compare Products](https://indianbuy.shop/compare): Side-by-side comparison for credit cards, loans, and offers.
+- [HTML Sitemap](https://indianbuy.shop/sitemap): Full site directory.
+
+## Categories
+- [Credit Card](https://indianbuy.shop/products/credit-cards): Compare credit card brands, lifetime-free options, rewards, and bank card offers.
+- [Finance](https://indianbuy.shop/products/finance): Live banking, loans, Demat, investing, insurance, and personal finance offers.
+- [Artificial Intelligence](https://indianbuy.shop/products/ai-tools): Verified deals on AI tools, assistants, and creative AI apps.
+- [Software](https://indianbuy.shop/products/software): Official software deals, web hosting, VPNs, design suites, and SaaS discounts.
+- [Education](https://indianbuy.shop/products/education): Online courses, upskilling programs, test prep, and learning platform offers.
+- [Fashion](https://indianbuy.shop/products/fashion): Apparel, footwear, accessories, and seasonal fashion coupons.
+- [Electronics](https://indianbuy.shop/products/electronics): Deals on laptops, audio, wearables, appliances, and smart electronics.
+- [Mobiles](https://indianbuy.shop/products/mobiles): Smartphone offers, mobile accessories, and telecom promo deals.
+- [Travel](https://indianbuy.shop/products/travel): Flight coupons, hotel deals, bus bookings, and holiday packages.
+- [Health & Beauty](https://indianbuy.shop/products/health-beauty): Skincare, beauty, personal care, pharmacy, and wellness offers.
+- [Home & Kitchen](https://indianbuy.shop/products/home-kitchen): Cookware, furniture, home decor, and kitchen essentials coupons.
+- [Food & Grocery](https://indianbuy.shop/products/food-grocery): Food delivery promo codes, restaurant deals, and grocery offers.
+
+## Blog Guides
+- [How to Reduce Your Home Loan Interest by Lakhs Using Smart Prepayments](https://indianbuy.shop/blog/home-loan-prepayment-guide): Smart annual prepayments and step-up EMIs to cut housing loan tenure and interest.
+- [SIP vs Lumpsum Investing: Choosing the Right Strategy for Your Cash Flow](https://indianbuy.shop/blog/sip-vs-lumpsum): Rupee cost averaging, STP, and mutual fund cash-flow planning.
+- [New vs Old Income Tax Regime: Which Saves More for Salaried Earners?](https://indianbuy.shop/blog/old-vs-new-tax-regime-2024): Slab-by-slab comparison with 80C, 80D, HRA, and NPS deductions.
+- [Best Travel Credit Cards for Airport Lounge Access & Zero Forex Markup](https://indianbuy.shop/blog/best-credit-cards-travel): Compare lounge access, milestone rewards, and forex markup fees in India.
+- [Emergency Fund Blueprint: How Much Liquid Cash Do You Actually Need?](https://indianbuy.shop/blog/emergency-fund-guide): Calculating 6–12 months liquid reserves across sweep-in FDs and liquid funds.
+- [The Power of Compounding: Why Starting 5 Years Earlier Doubles Your Corpus](https://indianbuy.shop/blog/power-of-compounding): Long-term compounding math and step-up SIP strategies.
+- [Demat Account Checklist for Beginners: Brokerage, AMC & Hidden Charges](https://indianbuy.shop/blog/demat-account-checklist-beginners): Account opening fees, AMC, STT, and brokerage comparison.
+- [Best AI Tools for Productivity, Writing & Design Workflows in 2025](https://indianbuy.shop/blog/best-ai-tools-productivity-workflow): Practical evaluation of AI writing, coding, and creative workflows.
+- [Web Hosting, VPN & SaaS Deals: How to Save on Software Subscriptions](https://indianbuy.shop/blog/hosting-vpn-saas-software-buying-guide): Annual vs monthly billing, renewal pricing, and verified software deals.
+- [Smart Online Shopping: Stacking Coupons, Card Cashback & Unit Pricing](https://indianbuy.shop/blog/smart-online-shopping-coupons-unit-pricing): How to stack verified coupons with bank offers and unit-price checks.
+
+## Sitemaps
+- [Main XML Sitemap](https://indianbuy.shop/sitemap.xml)
+- [Categories XML Sitemap](https://indianbuy.shop/sitemap-categories.xml)
+- [Products & Deals XML Sitemap](https://indianbuy.shop/sitemap-products.xml)
+- [Calculators XML Sitemap](https://indianbuy.shop/sitemap-calculators.xml)
+- [Blog XML Sitemap](https://indianbuy.shop/sitemap-blog.xml)
