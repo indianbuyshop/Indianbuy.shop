@@ -27,6 +27,14 @@ import {
   Coins,
   Fuel,
   Building2,
+  Bot,
+  Sun,
+  Zap,
+  Video,
+  Flame,
+  Dumbbell,
+  Laptop,
+  Package,
 } from 'lucide-react';
 import { CALCULATOR_REGISTRY, CalculatorRegistryEntry } from './calculatorRegistry';
 
@@ -40,17 +48,25 @@ export interface Tool {
 }
 
 function pickIcon(entry: CalculatorRegistryEntry) {
+  if (entry.slug.includes('ai-token')) return Bot;
+  if (entry.slug.includes('youtube')) return Video;
+  if (entry.slug.includes('solar')) return Sun;
+  if (entry.slug.includes('ev-vs')) return Zap;
+  if (entry.slug.includes('fire')) return Flame;
+  if (entry.slug.includes('protein')) return Dumbbell;
+  if (entry.slug.includes('freelancer')) return Laptop;
+  if (entry.slug.includes('ecommerce')) return Package;
   if (entry.slug.includes('emi') || entry.slug.includes('loan')) return Landmark;
-  if (entry.slug.includes('sip') || entry.slug.includes('cagr') || entry.slug.includes('lumpsum'))
+  if (entry.slug.includes('sip') || entry.slug.includes('cagr') || entry.slug.includes('lumpsum') || entry.slug.includes('saas-roi'))
     return TrendingUp;
-  if (entry.slug.includes('tax') || entry.slug.includes('tds') || entry.slug.includes('hra'))
+  if (entry.slug.includes('tax') || entry.slug.includes('tds') || entry.slug.includes('hra') || entry.slug.includes('gst'))
     return Receipt;
   if (entry.slug.includes('salary') || entry.slug.includes('cashback')) return Wallet;
   if (entry.slug.includes('credit-card')) return CreditCard;
   if (entry.slug.includes('forex')) return Globe;
   if (entry.slug.includes('split-bill')) return Users;
   if (entry.slug.includes('gratuity')) return ShieldCheck;
-  if (entry.slug.includes('gold')) return Coins;
+  if (entry.slug.includes('gold') || entry.slug.includes('crypto')) return Coins;
   if (entry.slug.includes('fuel')) return Fuel;
   if (entry.slug.includes('stamp-duty') || entry.slug.includes('rent-vs-buy')) return Building2;
   if (entry.slug.includes('discount') || entry.slug.includes('unit-price')) return Tag;

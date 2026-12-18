@@ -43,7 +43,7 @@ const StaticPage: React.FC<StaticPageProps> = ({ type }) => {
       about: {
         title: 'About IndianBuy – Deals, Finance & Smart Tools',
         description:
-          'Learn how IndianBuy brings together verified online brand deals, credit cards, financial comparisons, and 60+ free calculators.',
+          'Learn how IndianBuy brings together verified online brand deals, credit cards, financial comparisons, and 75+ free 2026 calculators.',
         canonicalPath: '/about',
       },
       faq: {
@@ -199,7 +199,7 @@ const StaticPage: React.FC<StaticPageProps> = ({ type }) => {
                   </p>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
-                  <p className="font-extrabold text-slate-950 text-sm mb-1">60+ Smart Calculators</p>
+                  <p className="font-extrabold text-slate-950 text-sm mb-1">75+ Smart Calculators</p>
                   <p className="text-xs text-slate-600">
                     EMI, SIP, Income Tax, GST, Cashback, Brokerage, and everyday planning tools running locally in your browser.
                   </p>
@@ -413,7 +413,7 @@ const StaticPage: React.FC<StaticPageProps> = ({ type }) => {
                 How Commissions Keep IndianBuy Free
               </h2>
               <p className="text-sm">
-                Referral fees from partner networks help maintain server infrastructure, live deal synchronization, and 60+ free calculators without charging visitors a subscription fee.
+                Referral fees from partner networks help maintain server infrastructure, live deal synchronization, and 75+ free calculators without charging visitors a subscription fee.
               </p>
               <h2 className="text-lg font-extrabold text-slate-950 pt-2">
                 Editorial Independence

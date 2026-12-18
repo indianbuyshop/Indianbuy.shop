@@ -296,9 +296,14 @@ const STATIC_ROUTE_SEO: Record<string, { title: string; description: string; noI
       'Browse 1,400+ verified partner brands, AI tools, software discounts, daily deals, and financial offers on IndianBuy.',
   },
   '/tools': {
-    title: `${CALCULATOR_REGISTRY.length} Free Finance & Shopping Calculators | ${BRAND_NAME}`,
+    title: `${CALCULATOR_REGISTRY.length} Free Finance, AI & Shopping Calculators | ${BRAND_NAME}`,
     description:
-      'Use free Indian EMI, SIP, income tax, GST, loan, investment, and shopping discount calculators on IndianBuy.',
+      'Use free 2026 Indian EMI, SIP, new tax regime, crypto tax, AI token, EV vs petrol, solar ROI, and shopping discount calculators on IndianBuy.',
+  },
+  '/tools/trending-2026': {
+    title: `Trending 2026 Free Calculators & AI/Tax Tools | ${BRAND_NAME}`,
+    description:
+      'Explore 16 trending 2026 calculators including 2026 New Tax Regime, Crypto Tax India, AI Token Cost, EV vs Petrol, Solar ROI, FIRE Number, and Creator Earnings.',
   },
   '/blog': {
     title: `${BRAND_NAME} Insights – Finance, AI & Shopping Guides`,
@@ -318,7 +323,7 @@ const STATIC_ROUTE_SEO: Record<string, { title: string; description: string; noI
   '/about': {
     title: `About ${BRAND_NAME} – Deals, Finance & Smart Tools`,
     description:
-      'Learn how IndianBuy brings together verified online brand deals, credit cards, financial comparisons, and 60+ free calculators.',
+      'Learn how IndianBuy brings together verified online brand deals, credit cards, financial comparisons, and 75+ free calculators.',
   },
   '/faq': {
     title: `Frequently Asked Questions (FAQ) | ${BRAND_NAME}`,
@@ -613,6 +618,24 @@ function resolveRouteSeo(
   <h1 class="text-3xl font-extrabold text-slate-900">${escapeHtmlText(title)}</h1>
   <p class="mt-2 text-slate-700">${escapeHtmlText(description)}</p>
   <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2">${CALCULATOR_REGISTRY.map(
+    (c) => `<li><a href="/calculator/${escapeHtmlAttr(c.slug)}">${escapeHtmlText(c.name)}</a> — ${escapeHtmlText(c.description)}</li>`
+  ).join('')}</ul>
+</main>`;
+    } else if (cleanPath === '/tools/trending-2026') {
+      const trendingList = CALCULATOR_REGISTRY.filter((c) => c.trending2026);
+      jsonLd = [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: title,
+          description,
+          url: `${origin}/tools/trending-2026`,
+        },
+      ];
+      ssrHtml = `<main class="max-w-5xl mx-auto px-4 py-8">
+  <h1 class="text-3xl font-extrabold text-slate-900">${escapeHtmlText(title)}</h1>
+  <p class="mt-2 text-slate-700">${escapeHtmlText(description)}</p>
+  <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2">${trendingList.map(
     (c) => `<li><a href="/calculator/${escapeHtmlAttr(c.slug)}">${escapeHtmlText(c.name)}</a> — ${escapeHtmlText(c.description)}</li>`
   ).join('')}</ul>
 </main>`;
@@ -2089,6 +2112,7 @@ async function startServer() {
       { loc: '/products?tab=deals', changefreq: 'daily', priority: '0.95', lastmod: today },
       { loc: '/products?tab=finance', changefreq: 'daily', priority: '0.9', lastmod: today },
       { loc: '/tools', changefreq: 'weekly', priority: '0.9', lastmod: today },
+      { loc: '/tools/trending-2026', changefreq: 'weekly', priority: '0.9', lastmod: today },
       { loc: '/blog', changefreq: 'weekly', priority: '0.8', lastmod: today },
       { loc: '/compare', changefreq: 'weekly', priority: '0.7', lastmod: today },
       { loc: '/sitemap', changefreq: 'daily', priority: '0.7', lastmod: today },

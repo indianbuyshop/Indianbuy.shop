@@ -15,7 +15,7 @@ export const BRAND_DEVELOPER = 'PAWAN YADAV';
 export const BRAND_TAGLINE = 'Verified Deals, Coupons, Credit Cards & Calculators';
 export const BRAND_DEFAULT_TITLE = 'IndianBuy – Live Deals, Coupons, Credit Cards & Tools';
 export const BRAND_DEFAULT_DESCRIPTION =
-  'Discover 1,400+ verified brands, daily coupons, shopping deals, credit cards & 60+ free EMI, SIP & tax calculators at IndianBuy.';
+  'Discover 1,400+ verified brands, daily coupons, shopping deals, credit cards & 75+ free EMI, SIP & 2026 tax calculators at IndianBuy.';
 export const BRAND_OG_IMAGE_PATH = '/og-image.jpg';
 export const BRAND_ICON_512_PATH = '/icon-512.png';
 export const BRAND_ICON_192_PATH = '/icon-192.png';

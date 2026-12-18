@@ -11,6 +11,7 @@ import {
   FileBarChart,
   ShoppingBag,
   Search,
+  Flame,
 } from 'lucide-react';
 import { CALCULATOR_REGISTRY } from '../data/calculatorRegistry';
 import { updatePageSeo } from '../utils/seo';
@@ -92,6 +93,7 @@ const ToolsHub: React.FC = () => {
       tools: CALCULATOR_REGISTRY.filter((c) =>
         [
           'retirement-calculator',
+          'fire-number-calculator',
           'net-worth-calculator',
           'inflation-calculator',
           'credit-card-payoff-calculator',
@@ -179,19 +181,38 @@ const ToolsHub: React.FC = () => {
     },
   ];
 
-  const activeCategory = categorySlug ? categories.find((c) => c.id === categorySlug) : null;
+  const trending2026Category = {
+    title: '2026 Trending',
+    fullTitle: 'Trending 2026 Free Calculators & Tools',
+    id: 'trending-2026',
+    icon: <Flame size={13} className="text-white" />,
+    color: 'from-rose-500 to-amber-500',
+    tools: CALCULATOR_REGISTRY.filter((c) => c.trending2026).map((c) => ({
+      name: c.name.replace(/\s+Calculator$/i, ''),
+      fullName: c.name,
+      description: c.description,
+      path: `/calculator/${c.slug}`,
+    })),
+  };
+
+  const activeCategory =
+    categorySlug === 'trending-2026'
+      ? trending2026Category
+      : categorySlug
+        ? categories.find((c) => c.id === categorySlug)
+        : null;
 
   useEffect(() => {
     updatePageSeo({
       title: activeCategory
         ? `${activeCategory.fullTitle} | IndianBuy`
-        : `${CALCULATOR_REGISTRY.length} Free Finance & Shopping Calculators | IndianBuy`,
+        : `${CALCULATOR_REGISTRY.length} Free Finance, AI & Shopping Calculators | IndianBuy`,
       description: activeCategory
         ? `Use free ${activeCategory.fullTitle.toLowerCase()} with instant INR breakdowns and formulas on IndianBuy.`
-        : `Use ${CALCULATOR_REGISTRY.length} free Indian EMI, SIP, income tax, GST, loan, investment, and shopping discount calculators on IndianBuy.`,
+        : `Use ${CALCULATOR_REGISTRY.length} free 2026 Indian EMI, SIP, new tax regime, crypto tax, AI token, EV vs petrol, solar ROI, and shopping discount calculators on IndianBuy.`,
       canonicalPath: categorySlug ? `/tools/${categorySlug}` : '/tools',
       keywords:
-        'IndianBuy calculators, EMI calculator India, SIP calculator, GST calculator, income tax calculator',
+        'IndianBuy calculators, 2026 new tax regime calculator, AI token cost calculator, crypto tax India calculator, EV vs petrol calculator, EMI calculator India, SIP calculator',
     });
     window.scrollTo(0, 0);
   }, [categorySlug, activeCategory]);
@@ -246,6 +267,17 @@ const ToolsHub: React.FC = () => {
               }`}
             >
               All ({CALCULATOR_REGISTRY.length}+)
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/tools/trending-2026')}
+              className={`px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap shrink-0 transition-colors ${
+                categorySlug === 'trending-2026'
+                  ? 'bg-amber-400 text-slate-950'
+                  : 'bg-white/15 text-amber-300 hover:bg-white/25'
+              }`}
+            >
+              2026 Trending ({trending2026Category.tools.length})
             </button>
             {categories.map((cat) => (
               <button

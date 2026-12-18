@@ -190,10 +190,10 @@ const Home: React.FC = () => {
     updatePageSeo({
       title: 'IndianBuy – Live Deals, Coupons, Credit Cards & Tools',
       description:
-        'Discover 1,400+ verified brands, daily coupons, shopping deals, credit cards & 60+ free EMI, SIP & tax calculators at IndianBuy.',
+        'Discover 1,400+ verified brands, daily coupons, shopping deals, credit cards & 75+ free EMI, SIP & 2026 tax calculators at IndianBuy.',
       canonicalPath: '/',
       keywords:
-        'IndianBuy, live deals India, verified coupons, credit cards India, demat accounts, AI tools deals, EMI calculator, SIP calculator',
+        'IndianBuy, live deals India, verified coupons, credit cards India, demat accounts, AI tools deals, 2026 tax calculator, EMI calculator, SIP calculator',
       ogType: 'website',
       jsonLd: [
         {
@@ -201,7 +201,7 @@ const Home: React.FC = () => {
           '@type': 'CollectionPage',
           name: 'IndianBuy – Live Deals, Coupons, Credit Cards & Tools',
           description:
-            'Discover 1,400+ verified brands, daily coupons, shopping deals, credit cards & 60+ free EMI, SIP & tax calculators at IndianBuy.',
+            'Discover 1,400+ verified brands, daily coupons, shopping deals, credit cards & 75+ free EMI, SIP & 2026 tax calculators at IndianBuy.',
           url: `${origin}/`,
           isPartOf: { '@id': `${origin}/#website` },
         },
@@ -386,7 +386,7 @@ const Home: React.FC = () => {
           {/* Search + Trending */}
           <div className="max-w-3xl mx-auto text-center space-y-3">
             <h1 className="sr-only">
-              IndianBuy – Live Deals, Verified Coupons, Credit Cards &amp; 60+ Free Financial Calculators
+              IndianBuy – Live Deals, Verified Coupons, Credit Cards &amp; 75+ Free 2026 Calculators
             </h1>
             <div className="space-y-2.5">
               {/* Search Autocomplete */}
@@ -958,37 +958,37 @@ const Home: React.FC = () => {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-4 gap-3">
             <div>
               <span className="text-violet-600 font-bold tracking-wider uppercase text-[11px] mb-1 block">
-                60+ Interactive Calculators
+                75+ Interactive Calculators &amp; 2026 Tools
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight">
-                Popular Financial &amp; Shopping Calculators
+                Popular Financial &amp; 2026 Trending Calculators
               </h2>
               <p className="text-slate-500 text-xs sm:text-sm mt-1">
-                Instant, privacy-safe tools for EMIs, SIPs, CAGR, Income Tax, GST, Salary, and Shopping Savings.
+                Instant, privacy-safe tools for 2026 New Tax Regime, AI Token Cost, Crypto Tax, EV vs Petrol, EMIs, SIPs, and Savings.
               </p>
             </div>
             <Link
               to="/tools"
               className="text-violet-700 font-bold hover:text-white flex items-center gap-1.5 bg-white hover:bg-violet-600 px-4 py-2 rounded-xl border border-violet-200 shadow-xs transition-all text-xs sm:text-sm whitespace-nowrap shrink-0"
             >
-              All 60+ Calculators <ArrowRight size={15} />
+              All 75+ Calculators <ArrowRight size={15} />
             </Link>
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-4 sm:mx-0 sm:px-0">
             {[
+              { label: '2026 Tax Regime', path: '/calculator/new-tax-regime-2026-calculator' },
+              { label: 'AI Token Cost', path: '/calculator/ai-token-cost-calculator' },
+              { label: 'Crypto Tax India', path: '/calculator/crypto-tax-india-calculator' },
+              { label: 'Freelancer 44ADA', path: '/calculator/freelancer-44ada-tax-calculator' },
+              { label: 'EV vs Petrol', path: '/calculator/ev-vs-petrol-calculator' },
+              { label: 'Solar ROI', path: '/calculator/solar-rooftop-roi-calculator' },
+              { label: 'FIRE Number', path: '/calculator/fire-number-calculator' },
+              { label: 'No-Cost EMI', path: '/calculator/no-cost-emi-calculator' },
               { label: 'EMI Calculator', path: '/calculator/emi-calculator' },
               { label: 'SIP Planner', path: '/calculator/sip-calculator' },
-              { label: 'Income Tax', path: '/calculator/income-tax-calculator' },
-              { label: 'Salary (CTC -> In-Hand)', path: '/calculator/salary-calculator' },
-              { label: 'NPS Pension', path: '/calculator/nps-calculator' },
-              { label: 'EPF Corpus', path: '/calculator/epf-calculator' },
-              { label: 'Loan Balance Transfer', path: '/calculator/loan-balance-transfer-calculator' },
-              { label: 'CAGR Return', path: '/calculator/cagr-calculator' },
-              { label: 'Discount + GST', path: '/calculator/discount-gst-calculator' },
-              { label: 'Brokerage Fee', path: '/calculator/brokerage-calculator' },
-              { label: 'Stamp Duty', path: '/calculator/stamp-duty-calculator' },
-              { label: 'Rent vs Buy', path: '/calculator/rent-vs-buy-calculator' },
+              { label: 'Salary Hike', path: '/calculator/salary-hike-calculator' },
+              { label: 'YouTube Earnings', path: '/calculator/youtube-earnings-calculator' },
             ].map((item) => (
               <Link
                 key={item.path}

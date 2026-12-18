@@ -752,7 +752,7 @@ const ProductDetails: React.FC = () => {
                         ? 'Need EMI or SIP math before applying?'
                         : 'Need discount or budget math before buying?'}{' '}
                       <Link to="/tools" className="text-violet-600 font-bold hover:underline">
-                        Open 60+ calculators →
+                        Open 75+ calculators →
                       </Link>
                     </p>
                   </div>

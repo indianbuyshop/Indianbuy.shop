@@ -34,6 +34,7 @@ import OtherCalculator from './pages/calculators/OtherCalculator';
 import DynamicCalculator from './pages/calculators/DynamicCalculator';
 import ImportantCalculators from './pages/calculators/ImportantCalculators';
 import ExtendedCalculators from './pages/calculators/ExtendedCalculators';
+import Trending2026Calculators from './pages/calculators/Trending2026Calculators';
 
 const App = () => {
   return (
@@ -154,6 +155,24 @@ const App = () => {
           <Route path="/calculator/subnet-calculator" element={<OtherCalculator type="subnet" />} />
           <Route path="/calculator/password-generator" element={<OtherCalculator type="password" />} />
           <Route path="/calculator/conversion-calculator" element={<OtherCalculator type="conversion" />} />
+
+          {/* Trending 2026 SEO Calculators & Tools */}
+          <Route path="/calculator/new-tax-regime-2026-calculator" element={<Trending2026Calculators type="new-tax-regime-2026" />} />
+          <Route path="/calculator/crypto-tax-india-calculator" element={<Trending2026Calculators type="crypto-tax-india" />} />
+          <Route path="/calculator/freelancer-44ada-tax-calculator" element={<Trending2026Calculators type="freelancer-44ada-tax" />} />
+          <Route path="/calculator/salary-hike-calculator" element={<Trending2026Calculators type="salary-hike" />} />
+          <Route path="/calculator/ai-token-cost-calculator" element={<Trending2026Calculators type="ai-token-cost" />} />
+          <Route path="/calculator/youtube-earnings-calculator" element={<Trending2026Calculators type="youtube-earnings" />} />
+          <Route path="/calculator/saas-roi-calculator" element={<Trending2026Calculators type="saas-roi" />} />
+          <Route path="/calculator/ecommerce-profit-calculator" element={<Trending2026Calculators type="ecommerce-profit" />} />
+          <Route path="/calculator/gst-itc-calculator" element={<Trending2026Calculators type="gst-itc" />} />
+          <Route path="/calculator/fire-number-calculator" element={<Trending2026Calculators type="fire-number" />} />
+          <Route path="/calculator/sip-delay-cost-calculator" element={<Trending2026Calculators type="sip-delay-cost" />} />
+          <Route path="/calculator/no-cost-emi-calculator" element={<Trending2026Calculators type="no-cost-emi" />} />
+          <Route path="/calculator/credit-card-rewards-calculator" element={<Trending2026Calculators type="credit-card-rewards" />} />
+          <Route path="/calculator/ev-vs-petrol-calculator" element={<Trending2026Calculators type="ev-vs-petrol" />} />
+          <Route path="/calculator/solar-rooftop-roi-calculator" element={<Trending2026Calculators type="solar-rooftop-roi" />} />
+          <Route path="/calculator/protein-macro-calculator" element={<Trending2026Calculators type="protein-macro" />} />
 
           {/* Fallback for any additional dynamic calculator slugs */}
           <Route path="/calculator/:slug" element={<DynamicCalculator />} />
