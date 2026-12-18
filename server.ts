@@ -24,7 +24,7 @@ const mode = process.env.NODE_ENV === 'production' ? 'production' : 'development
 const loadedEnv = loadEnv(mode, process.cwd(), '');
 
 function getEnvVar(name: string): string {
-  return (process.env[name] ?? loadedEnv[name] ?? '').trim();
+  return (process.env[name] ?? loadedEnv[name] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
 }
 
 const PORT = Number(getEnvVar('PORT')) || 3000;

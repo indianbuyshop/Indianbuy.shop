@@ -3,7 +3,11 @@ import crypto from 'crypto';
 const CUELINKS_BASE_URL = 'https://www.cuelinks.com/api/v2';
 
 function getEnvVar(name) {
-  return (process.env[name] || '').trim();
+  return (process.env[name] || '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+}
+
+function getCuelinksApiKey() {
+  return getEnvVar('CUELINKS_API_KEY') || getEnvVar('CUELINKSAPIKEY') || getEnvVar('CUELINKS_KEY');
 }
 
 function getAdminPasscodeEnv() {
@@ -123,7 +127,7 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
   const action = resolveAction(req);
-  const apiKey = getEnvVar('CUELINKS_API_KEY');
+  const apiKey = getCuelinksApiKey();
   const envPasscode = getAdminPasscodeEnv();
 
   if (action === 'auth-status') {

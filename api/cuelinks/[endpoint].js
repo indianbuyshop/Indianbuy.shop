@@ -193,11 +193,19 @@ function resolveEndpoint(req) {
   }
 }
 
+function getCuelinksApiKey() {
+  for (const name of ['CUELINKS_API_KEY', 'CUELINKSAPIKEY', 'CUELINKS_KEY']) {
+    const raw = (process.env[name] || '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+    if (raw) return raw;
+  }
+  return '';
+}
+
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
   const endpoint = resolveEndpoint(req);
-  const apiKey = (process.env.CUELINKS_API_KEY || '').trim();
+  const apiKey = getCuelinksApiKey();
 
   if (endpoint === 'status') {
     res.setHeader('Cache-Control', 'no-store');
