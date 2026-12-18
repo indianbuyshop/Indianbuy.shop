@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import fs from 'fs';
+import http from 'http';
 import os from 'os';
 import path from 'path';
 import express, { type Request, type Response, type NextFunction } from 'express';
@@ -2506,9 +2507,13 @@ async function startServer() {
     reqPath.startsWith('/__') ||
     /\.[a-z0-9]{1,8}$/i.test(reqPath);
 
+  const httpServer = http.createServer(app);
+
   if (mode !== 'production') {
+    // Attach HMR to the app's own HTTP server so the websocket uses the same
+    // port as the page; a separate HMR port is unreachable through proxies.
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: { server: httpServer } },
       appType: 'custom',
     });
     app.use(vite.middlewares);
@@ -2580,7 +2585,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`${BRAND_NAME} server listening on http://0.0.0.0:${PORT} (${mode})`);
     if (
       getApiKey() &&
