@@ -1,5 +1,6 @@
 {
   "framework": "vite",
+  "installCommand": "npm install --no-audit --no-fund",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
@@ -39,7 +40,15 @@
   "rewrites": [
     {
       "source": "/api/cuelinks/item/:type/:id",
-      "destination": "/api/cuelinks/item?type=:type&id=:id"
+      "destination": "/api/cuelinks?endpoint=item&type=:type&id=:id"
+    },
+    {
+      "source": "/api/cuelinks/:endpoint",
+      "destination": "/api/cuelinks?endpoint=:endpoint"
+    },
+    {
+      "source": "/api/admin/:action",
+      "destination": "/api/admin?action=:action"
     },
     {
       "source": "/((?!api(?:/|$)).*)",

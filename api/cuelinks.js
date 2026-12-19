@@ -6,6 +6,65 @@ const MIN_WORKING_INDIA_ITEMS = 2;
 const CATEGORY_SCAN_DEADLINE_MS = 7500;
 const UPSTREAM_TIMEOUT_MS = 8000;
 
+function getCuelinksApiKey() {
+  for (const name of ['CUELINKS_API_KEY', 'CUELINKSAPIKEY', 'CUELINKS_KEY']) {
+    const raw = (process.env[name] || '')
+      .trim()
+      .replace(/^(['"])(.*)\1$/, '$2')
+      .trim();
+    if (raw) return raw;
+  }
+  return '';
+}
+
+function getAllQueryParams(req) {
+  const merged = new URLSearchParams();
+
+  // Read original URL query string first
+  if (req?.url) {
+    try {
+      const parsed = new URL(req.url, 'http://localhost');
+      for (const [k, v] of parsed.searchParams.entries()) {
+        merged.append(k, v);
+      }
+    } catch {
+      // Ignore malformed req.url
+    }
+  }
+
+  // Merge Vercel req.query entries without duplicating identical key/value pairs
+  if (req?.query && typeof req.query === 'object') {
+    for (const [key, value] of Object.entries(req.query)) {
+      if (value === undefined || value === null) continue;
+      if (Array.isArray(value)) {
+        for (const v of value) {
+          const sv = String(v);
+          if (!merged.getAll(key).includes(sv)) merged.append(key, sv);
+        }
+      } else {
+        const sv = String(value);
+        if (!merged.has(key)) merged.set(key, sv);
+      }
+    }
+  }
+
+  return merged;
+}
+
+function resolveEndpoint(req, queryParams) {
+  const qEndpoint = queryParams.get('endpoint') || '';
+  if (qEndpoint) {
+    return qEndpoint.replace(/\.json$/i, '').toLowerCase();
+  }
+  try {
+    const pathname = new URL(req?.url || '', 'http://localhost').pathname;
+    const match = pathname.match(/^\/api\/cuelinks\/([^/]+)/i);
+    return match ? match[1].replace(/\.json$/i, '').toLowerCase() : '';
+  } catch {
+    return '';
+  }
+}
+
 async function fetchWithTimeout(url, options = {}, timeoutMs = UPSTREAM_TIMEOUT_MS) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -54,10 +113,10 @@ async function handleCategories(apiKey, res) {
   const couponOfferIdsByCat = new Map();
   let okPages = 0;
 
-  for (let start = 1; start <= 25; start += 5) {
+  for (let start = 1; start <= 24; start += 4) {
     const remaining = deadline - Date.now();
-    if (remaining < 800) break;
-    const pages = [start, start + 1, start + 2, start + 3, start + 4].filter((p) => p <= 25);
+    if (remaining < 900) break;
+    const pages = [start, start + 1, start + 2, start + 3].filter((p) => p <= 24);
     const results = await Promise.all(
       pages.map((p) => fetchJsonPage(apiKey, 'campaigns', p, Math.min(3500, remaining)))
     );
@@ -73,7 +132,9 @@ async function handleCategories(apiKey, res) {
         const campId = Number(c?.id);
         const isIndia =
           Array.isArray(c?.countries) &&
-          c.countries.some((co) => Number(co?.id) === 252 || String(co?.iso || '').toUpperCase() === 'IN');
+          c.countries.some(
+            (co) => Number(co?.id) === 252 || String(co?.iso || '').toUpperCase() === 'IN'
+          );
         if (!Array.isArray(c?.categories)) continue;
         for (const cat of c.categories) {
           const rawId = Number(cat?.id);
@@ -100,10 +161,10 @@ async function handleCategories(apiKey, res) {
     if (done) break;
   }
 
-  for (let start = 1; start <= 20; start += 5) {
+  for (let start = 1; start <= 16; start += 4) {
     const remaining = deadline - Date.now();
-    if (remaining < 800) break;
-    const pages = [start, start + 1, start + 2, start + 3, start + 4].filter((p) => p <= 20);
+    if (remaining < 900) break;
+    const pages = [start, start + 1, start + 2, start + 3].filter((p) => p <= 16);
     const results = await Promise.all(
       pages.map((p) => fetchJsonPage(apiKey, 'offers', p, Math.min(3500, remaining)))
     );
@@ -177,34 +238,11 @@ async function handleCategories(apiKey, res) {
   });
 }
 
-function resolveEndpoint(req) {
-  const endpointParam = Array.isArray(req.query?.endpoint)
-    ? req.query.endpoint[0]
-    : req.query?.endpoint || '';
-  if (endpointParam) {
-    return String(endpointParam).replace(/\.json$/, '').toLowerCase();
-  }
-  try {
-    const pathname = new URL(req.url || '', 'http://localhost').pathname;
-    const match = pathname.match(/^\/api\/cuelinks\/([^/]+)/);
-    return match ? match[1].replace(/\.json$/, '').toLowerCase() : '';
-  } catch {
-    return '';
-  }
-}
-
-function getCuelinksApiKey() {
-  for (const name of ['CUELINKS_API_KEY', 'CUELINKSAPIKEY', 'CUELINKS_KEY']) {
-    const raw = (process.env[name] || '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
-    if (raw) return raw;
-  }
-  return '';
-}
-
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
-  const endpoint = resolveEndpoint(req);
+  const queryParams = getAllQueryParams(req);
+  const endpoint = resolveEndpoint(req, queryParams);
   const apiKey = getCuelinksApiKey();
 
   if (endpoint === 'status') {
@@ -212,13 +250,14 @@ export default async function handler(req, res) {
     res.status(200).json({
       configured: Boolean(apiKey),
       source: apiKey ? 'server' : 'none',
+      runtime: 'vercel',
     });
     return;
   }
 
   if (endpoint === 'item') {
-    const kind = String(Array.isArray(req.query?.type) ? req.query.type[0] : req.query?.type || '').toLowerCase();
-    const rawId = String(Array.isArray(req.query?.id) ? req.query.id[0] : req.query?.id || '');
+    const kind = (queryParams.get('type') || '').toLowerCase();
+    const rawId = queryParams.get('id') || '';
     res.setHeader('Cache-Control', 'no-store');
     if ((kind !== 'brand' && kind !== 'deal') || !/^\d{1,12}$/.test(rawId)) {
       res.status(400).json({ error: 'Invalid catalog item request' });
@@ -253,17 +292,8 @@ export default async function handler(req, res) {
     return;
   }
 
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(req.query || {})) {
-    if (key === 'endpoint') continue;
-    if (Array.isArray(value)) {
-      value.forEach((v) => params.append(key, String(v)));
-    } else if (value !== undefined) {
-      params.set(key, String(value));
-    }
-  }
-
-  const queryStr = params.toString();
+  queryParams.delete('endpoint');
+  const queryStr = queryParams.toString();
   const upstreamUrl = `${CUELINKS_BASE_URL}/${endpoint}.json${queryStr ? `?${queryStr}` : ''}`;
 
   try {

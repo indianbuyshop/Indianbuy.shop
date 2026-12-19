@@ -3,7 +3,10 @@ import crypto from 'crypto';
 const CUELINKS_BASE_URL = 'https://www.cuelinks.com/api/v2';
 
 function getEnvVar(name) {
-  return (process.env[name] || '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
+  return (process.env[name] || '')
+    .trim()
+    .replace(/^(['"])(.*)\1$/, '$2')
+    .trim();
 }
 
 function getCuelinksApiKey() {
@@ -111,15 +114,19 @@ function isBlockedPrivateHost(hostname) {
 }
 
 function resolveAction(req) {
-  const fromQuery = Array.isArray(req.query?.action) ? req.query.action[0] : req.query?.action;
-  if (fromQuery) return String(fromQuery).trim().toLowerCase();
-  try {
-    const pathname = new URL(req.url || '', 'http://localhost').pathname;
-    const match = pathname.match(/^\/api\/admin\/([^/]+)/);
-    return match ? match[1].toLowerCase() : '';
-  } catch {
-    return '';
+  if (req?.url) {
+    try {
+      const parsed = new URL(req.url, 'http://localhost');
+      const qAction = parsed.searchParams.get('action');
+      if (qAction) return qAction.trim().toLowerCase();
+      const match = parsed.pathname.match(/^\/api\/admin\/([^/]+)/i);
+      if (match) return match[1].toLowerCase();
+    } catch {
+      // Fall through to req.query
+    }
   }
+  const fromQuery = Array.isArray(req?.query?.action) ? req.query.action[0] : req?.query?.action;
+  return fromQuery ? String(fromQuery).trim().toLowerCase() : '';
 }
 
 export default async function handler(req, res) {
